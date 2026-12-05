@@ -27,23 +27,28 @@
 .wordmark { display: block; width: 122px; height: auto; }
 
 .stressVisual {
+  --stress-tile-width: clamp(244px, 21vw, 308px);
+  --stress-gap: 16px;
   position: absolute;
-  top: 48px;
+  top: 44px;
   left: 0;
   right: 0;
-  height: 204px;
+  height: 262px;
   overflow: hidden;
-  container-type: inline-size;
+}
+
+@media (max-width: 1199.98px), (hover: none), (prefers-reduced-motion: reduce) {
+  .stressVisual { overflow-x: auto; scrollbar-width: thin; scrollbar-color: var(--color-line) transparent; }
 }
 
 .planVisual { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
 .planTrack {
   position: absolute;
-  top: 40px;
+  top: -48px;
   right: 40px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 12px;
   width: min(372px, calc(100% - 404px));
   min-width: 240px;
 }
@@ -67,8 +72,18 @@
   .learningCard { flex: none; height: 610px; }
   .copy { padding: 24px; }
   .learningCard .statement { max-width: 100%; }
-  .stressVisual { top: 40px; }
-  .planTrack { top: 28px; right: auto; left: 50%; width: min(350px, calc(100% - 24px)); min-width: 0; margin-left: max(-175px, calc((100% - 24px) / -2)); }
+  .stressVisual {
+    --stress-tile-width: clamp(198px, 65vw, 244px);
+    --stress-gap: 12px;
+    top: 28px;
+    height: 226px;
+  }
+  .planVisual {
+    bottom: auto;
+    height: 372px;
+    mask-image: linear-gradient(to bottom, #000 calc(100% - 38px), transparent);
+  }
+  .planTrack { top: -106px; right: auto; left: 50%; width: min(350px, calc(100% - 24px)); min-width: 0; translate: -50% 0; }
 }
 
 @media (max-width: 767px) {
@@ -76,7 +91,7 @@
 }
 
 @media (max-width: 359px) {
-  .stressVisual { height: 180px; }
+  .planVisual { height: 346px; }
 }
 
 @media (hover: hover) and (min-width: 1200px) and (prefers-reduced-motion: no-preference) {

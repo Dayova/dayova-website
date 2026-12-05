@@ -23,7 +23,7 @@ export function HomeAboutSection() {
               </div>
             </div>
           </article>
-          <article data-reveal-item data-comparison-after className={`${styles.card} ${styles.learningCard}`}>
+          <article data-reveal-item className={`${styles.card} ${styles.learningCard}`}>
             <NextStepVisual />
             <div className={styles.copy}>
               <Image
