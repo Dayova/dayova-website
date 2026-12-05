@@ -25,6 +25,16 @@ export function LearningStressVisual() {
 export function NextStepVisual() {
   return (
     <div className={styles.planVisual} aria-hidden="true">
+      <div className={styles.planTrack} data-comparison-track>
+        <PlanSheet />
+        <PlanSheet />
+      </div>
+    </div>
+  );
+}
+
+function PlanSheet() {
+  return (
       <div className={styles.planSheet}>
         <div className={styles.planHeader}>
           <span className={styles.appMark}>d.</span>
@@ -53,6 +63,5 @@ export function NextStepVisual() {
         </div>
         <div className={styles.planFooter}>Dein nächster Schritt steht bereit.<span>↗</span></div>
       </div>
-    </div>
   );
 }
