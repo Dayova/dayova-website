@@ -1,8 +1,12 @@
 import {
+  ArrowReloadHorizontalIcon,
   BookOpen02Icon,
   Calendar03Icon,
   Clock01Icon,
+  Dumbbell01Icon,
+  Flag02Icon,
   TaskDone01Icon,
+  Tick02Icon,
 } from "@hugeicons/core-free-icons";
 import { DayovaIcon } from "@/components/ui/huge-icon";
 import styles from "./home-about.module.css";
@@ -15,7 +19,7 @@ export function LearningStressVisual() {
       role="img"
       aria-label="Beispiel für einen vollen Schulalltag: Mathehausaufgaben bis morgen, eine Mathearbeit am Freitag und zwei Unterlagen zum Lernen."
     >
-      <div className={tiles.stressTrack} data-comparison-track="horizontal" aria-hidden="true">
+      <div className={tiles.stressTrack} data-comparison-track aria-hidden="true">
         <StressTiles />
         <StressTiles />
       </div>
@@ -48,65 +52,46 @@ function StressTiles() {
   );
 }
 
-export function NextStepVisual() {
+export function LearningPathVisual() {
   return (
     <div
       className={styles.planVisual}
       role="img"
-      aria-label="Beispiel für einen Lernplan: Dienstag um 16:30 Uhr 25 Minuten lineare Funktionen üben, Donnerstag um 17 Uhr 20 Minuten Aufgaben wiederholen."
+      aria-label="Beispiel für einen Lernweg: Grundlagen abgeschlossen. Am Dienstag um 16:30 Uhr 25 Minuten lineare Funktionen üben, am Donnerstag um 17 Uhr wiederholen. Die Mathearbeit ist am Freitag."
     >
-      <div className={styles.planTrack} data-comparison-track="vertical" aria-hidden="true">
-        <PlanTiles />
-        <PlanTiles />
-      </div>
-    </div>
-  );
-}
-
-function PlanTiles() {
-  return (
-    <div className={tiles.planGroup}>
-      <div className={`${tiles.planTile} ${tiles.weekPreview}`}>
-        <strong>Diese Woche</strong>
-        <div className={tiles.weekDays}>
-          <span>Mo</span><strong>Di</strong><span>Mi</span><strong>Do</strong><span>Fr</span>
-        </div>
-      </div>
-      <div className={`${tiles.planTile} ${tiles.weekPlan}`}>
-        <div className={tiles.planHeading}>
-          <span className={tiles.planIcon}><DayovaIcon icon={Calendar03Icon} size={22} /></span>
-          <div>
-            <strong>Deine Lernzeiten</strong>
-            <span>Mathearbeit am Freitag</span>
+      <div className={styles.pathGraphic} aria-hidden="true">
+        <div className={tiles.pathLesson}>
+          <div className={tiles.lessonTitle}>
+            <strong>Lineare Funktionen</strong>
+            <span className={tiles.practiceTag}>Üben</span>
           </div>
-        </div>
-        <div className={tiles.sessions}>
-          <div className={tiles.session}>
-            <span className={tiles.day}>Di</span>
-            <div>
-              <strong>Lineare Funktionen üben</strong>
-              <span>16:30 Uhr</span>
-            </div>
+          <div className={tiles.lessonDetails}>
+            <span><DayovaIcon icon={Clock01Icon} size={14} />Di · 16:30 Uhr</span>
             <span className={tiles.duration}>25 Min.</span>
           </div>
-          <div className={tiles.session}>
-            <span className={tiles.day}>Do</span>
-            <div>
-              <strong>Aufgaben wiederholen</strong>
-              <span>17:00 Uhr</span>
-            </div>
-            <span className={tiles.duration}>20 Min.</span>
+        </div>
+        <div className={tiles.pathMap}>
+          <svg className={tiles.pathLines} viewBox="0 0 360 280" preserveAspectRatio="none" fill="none">
+            <path className={tiles.progressLine} d="M94 35H229Q268 35 268 74V104" />
+            <path d="M268 104V132Q268 177 223 177H112V213Q112 251 150 251H248" />
+          </svg>
+          <div className={`${tiles.pathStep} ${tiles.completedStep}`}>
+            <span className={tiles.node}><DayovaIcon icon={Tick02Icon} size={25} /></span>
+            <span className={tiles.pathLabel}>Grundlagen</span>
+          </div>
+          <div className={`${tiles.pathStep} ${tiles.activeStep}`}>
+            <span className={tiles.activeRing} />
+            <span className={tiles.node}><DayovaIcon icon={Dumbbell01Icon} size={28} /></span>
+          </div>
+          <div className={`${tiles.pathStep} ${tiles.reviewStep}`}>
+            <span className={tiles.node}><DayovaIcon icon={ArrowReloadHorizontalIcon} size={22} /></span>
+            <span className={tiles.pathLabel}>Wiederholen <small>Do · 17:00 Uhr</small></span>
+          </div>
+          <div className={`${tiles.pathStep} ${tiles.examStep}`}>
+            <span className={tiles.node}><DayovaIcon icon={Flag02Icon} size={22} /></span>
+            <span className={tiles.pathLabel}>Mathearbeit <small>Freitag</small></span>
           </div>
         </div>
-        <div className={tiles.planFooter}>
-          <DayovaIcon icon={Clock01Icon} size={16} />
-          <span>45 Minuten eingeplant</span>
-        </div>
-      </div>
-      <div className={`${tiles.planTile} ${tiles.examPreview}`}>
-        <span>Freitag</span>
-        <strong>Mathearbeit</strong>
-        <span>Lineare Funktionen</span>
       </div>
     </div>
   );

@@ -7,30 +7,23 @@ function bindTrackMotion(track: HTMLElement, media: MediaQueryList) {
   const group = track.firstElementChild;
   if (!card || !group) return;
 
-  const horizontal = track.dataset.comparisonTrack === "horizontal";
-  const translate = (distance: number) => `translate${horizontal ? "X" : "Y"}(${distance}px)`;
+  const translate = (distance: number) => `translateX(${distance}px)`;
   const measurePeriod = () => {
-    const bounds = group.getBoundingClientRect();
-    const style = getComputedStyle(track);
-    const gap = horizontal ? style.columnGap : style.rowGap;
-    return (horizontal ? bounds.width : bounds.height) + (parseFloat(gap) || 0);
+    const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+    return group.getBoundingClientRect().width + gap;
   };
 
   let loop: Animation | undefined;
-  let settle: Animation | undefined;
   let period = measurePeriod();
 
   const offset = () => {
     const transform = getComputedStyle(track).transform;
     if (transform === "none") return 0;
-    const matrix = new DOMMatrixReadOnly(transform);
-    return horizontal ? matrix.m41 : matrix.m42;
+    return new DOMMatrixReadOnly(transform).m41;
   };
   const cancel = () => {
     loop?.cancel();
-    settle?.cancel();
     loop = undefined;
-    settle = undefined;
   };
   const reset = () => {
     cancel();
@@ -53,17 +46,6 @@ function bindTrackMotion(track: HTMLElement, media: MediaQueryList) {
     const current = offset();
     cancel();
     track.style.transform = translate(current);
-    if (horizontal) return;
-
-    const boundary = Math.round(-current / period) * -period;
-    const animation = track.animate(
-      [{ transform: translate(current) }, { transform: translate(boundary) }],
-      { duration: 600, easing: "cubic-bezier(.25, 1, .5, 1)", fill: "forwards" },
-    );
-    settle = animation;
-    void animation.finished.then(() => {
-      if (settle === animation) reset();
-    }).catch(() => { /* Cancellation is expected on re-entry or resize. */ });
   };
   const resize = new ResizeObserver(() => {
     const nextPeriod = measurePeriod();
@@ -93,12 +75,11 @@ export function HomeAboutComparison({ children, className }: { children: ReactNo
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const root = ref.current;
-    if (!root) return;
+    const track = ref.current?.querySelector<HTMLElement>("[data-comparison-track]");
+    if (!track) return;
 
     const media = window.matchMedia("(hover: hover) and (min-width: 1200px) and (prefers-reduced-motion: no-preference)");
-    const dispose = Array.from(root.querySelectorAll<HTMLElement>("[data-comparison-track]"), (track) => bindTrackMotion(track, media));
-    return () => dispose.forEach((cleanup) => cleanup?.());
+    return bindTrackMotion(track, media);
   }, []);
 
   return <div ref={ref} className={className}>{children}</div>;

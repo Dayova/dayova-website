@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { LearningStressVisual, NextStepVisual } from "./home-about-visuals";
+import { LearningStressVisual, LearningPathVisual } from "./home-about-visuals";
 import { HomeAboutComparison } from "./home-about-comparison";
 import { SectionReveal } from "./section-reveal";
 import styles from "./home-about.module.css";
@@ -24,7 +24,7 @@ export function HomeAboutSection() {
             </div>
           </article>
           <article data-reveal-item className={`${styles.card} ${styles.learningCard}`}>
-            <NextStepVisual />
+            <LearningPathVisual />
             <div className={styles.copy}>
               <Image
                 className={styles.wordmark}
