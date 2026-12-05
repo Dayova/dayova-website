@@ -1,65 +1,107 @@
-.section { min-height: 100svh; box-sizing: border-box; display: flex; align-items: center; position: relative; margin-top: 48px; padding: 24px 0 140px; color: var(--color-ink); }
-.container { max-width: 1280px; }
-.eyebrow { display: block; margin-bottom: 12px; font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--color-muted); }
-.heading { margin: 0 0 64px; font-size: clamp(30px, 3.3vw, 46px); font-weight: 600; line-height: 1.18; letter-spacing: -.045em; }
+.section {
+  position: relative;
+  padding: 120px 40px;
+  color: var(--color-ink);
+}
+.container { width: 100%; max-width: 1440px; margin-inline: auto; }
+.heading {
+  margin: 0 0 80px;
+  font-size: clamp(30px, 3.3vw, 46px);
+  font-weight: 600;
+  line-height: 1.18;
+  letter-spacing: -.045em;
+}
 .heading span { color: var(--color-muted); }
-.grid { display: grid; grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr); gap: 24px; }
-.card { --art-panel: var(--dayova-fixed-surface); --art-ink: var(--dayova-app-text); --art-muted: var(--dayova-app-secondary-text); --art-line: var(--dayova-app-border); position: relative; overflow: hidden; min-height: 250px; border-radius: 28px; background: var(--color-surface); border: 1px solid var(--color-line); }
-:global(.dark) .card { --art-panel: var(--dayova-app-surface); --art-ink: var(--dayova-app-text); --art-muted: var(--dayova-app-secondary-text); --art-line: var(--dayova-app-border); }
-.copy { width: 57%; padding: 28px 0 26px 28px; position: relative; z-index: 2; }
-.copy h3 { font-size: clamp(21px,1.8vw,25px); line-height: 1.2; font-weight: 600; letter-spacing: -.035em; margin: 0 0 14px; }
-.copy p { font-size: var(--type-section-description); max-width: 460px; margin: 0; line-height: 1.75; color: var(--color-muted); }
-.planningCard .copy { width:100%; height:100%; display:flex; flex-direction:column; padding:32px; }
-.planningCard .copy h3 { font-size:clamp(24px,2.1vw,30px); }
-.planningCard .copy p { line-height:1.8; max-width:400px; }
-.learningCard { overflow:visible; --path-surface:var(--dayova-app-system-subtle); background:var(--dayova-fixed-primary-accent); color:var(--dayova-fixed-surface); border-color:transparent; }
-.learningCard .copy { width:55%; padding:32px 0 30px 32px; }
-.learningCard .copy h3 { font-size:clamp(24px,2.1vw,30px); }
-.learningCard .copy p { color:var(--dayova-fixed-surface); line-height:1.8; }
-.link { --link-ink:var(--color-ink); display:inline-flex; align-items:center; justify-content:center; align-self:flex-start; gap:8px; min-height:44px; margin-top:18px; padding:7px 12px; border:1px solid color-mix(in srgb,var(--link-ink) 15%,transparent); border-radius:999px; background:transparent; color:color-mix(in srgb,var(--link-ink) 75%,transparent); font-size:12px; font-weight:500; line-height:1.4; text-decoration:none; transition:transform 200ms ease,background-color 200ms ease,border-color 200ms ease,color 200ms ease; }
-.link span { display:grid; place-items:center; flex-shrink:0; width:28px; height:28px; border-radius:50%; background:color-mix(in srgb,var(--link-ink) 6%,transparent); color:var(--link-ink); font-size:18px; line-height:1; }
-.link:hover { transform:translateY(-4px); border-color:color-mix(in srgb,var(--color-brand) 70%,transparent); background:color-mix(in srgb,var(--link-ink) 6%,transparent); color:var(--link-ink); }
-.link:focus-visible { outline:2px solid var(--link-ink); outline-offset:4px; }
-.learningCard .link { --link-ink:var(--dayova-fixed-surface); color:var(--dayova-fixed-surface); }
-.appPreview { position:absolute; right:24px; top:-22px; width:31%; max-width:250px; transform:rotate(7deg); filter:drop-shadow(0 16px 18px color-mix(in srgb, var(--dayova-fixed-text) 12.55%, transparent)); }
-.phone { display:block; width:100%; height:auto; }
-@media (min-width:768px) and (max-width:1050px) {
-  .grid { grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr); gap:18px; }
-  .planningCard .copy { padding:24px; }
-  .learningCard .copy { width:58%; padding:24px 0 24px 24px; }
-  .appPreview { right:20px; width:32%; top:4px; }
-}
-@media (max-width:767px) {
-  /* Clear the protruding phone above the animation's header inset before the
-     entrance lands. Otherwise a fragment stays in the top corner throughout. */
-  .section { margin-top:4px; padding:24px 0 160px; }
-  .heading { margin-bottom:48px; font-size:28px; }
-  .grid { grid-template-columns:1fr; gap:16px; }
-  .card { min-height:0; }
-  .planningCard .copy { padding:26px; }
-  .planningCard .copy h3, .learningCard .copy h3 { font-size:25px; }
-  /* Keep the protruding phone inside the grid's measured height. The next
-     section must start below the artwork, including its rotation and shadow. */
-  .learningCard { min-height:0; margin-bottom:148px; }
-  .learningCard .copy { width:100%; padding:26px 26px 18px; }
-  .learningCard .copy h3 { width:auto; }
-  .link { font-size:11px; padding-inline:10px; gap:7px; }
-  .appPreview { position:relative; right:auto; top:auto; width:58%; max-width:215px; margin:8px 26px -148px auto; transform:rotate(7deg); }
+.grid { display: flex; gap: 4px; height: 520px; }
+.card { position: relative; min-width: 0; height: 100%; overflow: hidden; border-radius: 28px; corner-shape: var(--dayova-corner-shape); }
+.planningCard { flex: 1.3 0 0; background: var(--color-subtle); }
+.learningCard { flex: 2.06 0 0; background: color-mix(in srgb, var(--dayova-fixed-primary-accent) 32%, var(--dayova-fixed-surface)); color: var(--dayova-fixed-text); }
+.copy { position: absolute; z-index: 1; bottom: 0; left: 0; right: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: 40px; }
+.context { margin: 0; font-size: 16px; font-weight: 500; line-height: 1.4; letter-spacing: -.01em; color: var(--color-muted); }
+.statement { width: 100%; max-width: 360px; font-size: 24px; font-weight: 700; line-height: 1.2; letter-spacing: -.01em; }
+.statement h3, .statement p { display: inline; margin: 0; font: inherit; letter-spacing: inherit; }
+.statement p { color: var(--color-muted); }
+.learningCard .copy { gap: 22px; }
+.learningCard .statement { max-width: 300px; }
+.learningCard .statement p { color: color-mix(in srgb, var(--dayova-fixed-text) 58%, transparent); }
+.wordmark { display: block; width: 122px; height: auto; }
+
+.stressVisual {
+  --stress-tile-width: clamp(244px, 21vw, 308px);
+  --stress-gap: 16px;
+  position: absolute;
+  top: 44px;
+  left: 0;
+  right: 0;
+  height: 262px;
+  overflow: hidden;
 }
 
-.section [data-reveal-item][data-reveal="waiting"] { opacity:0; translate:0 32px; }
-.section [data-reveal-item][data-reveal="visible"] { animation:about-enter 1000ms cubic-bezier(.22,1,.36,1) backwards; }
-.section .learningCard[data-reveal="visible"] { animation-delay:100ms; }
-.learningCard[data-reveal="waiting"] .appPreview { opacity:0; translate:38px 28px; }
-.learningCard[data-reveal="visible"] .appPreview { animation:phone-enter 1100ms cubic-bezier(.22,1,.36,1) 280ms backwards; }
-@keyframes about-enter { from { opacity:0; translate:0 32px; } to { opacity:1; translate:0 0; } }
-@keyframes phone-enter { from { opacity:0; translate:38px 28px; } to { opacity:1; translate:0 0; } }
-@media (prefers-reduced-motion:reduce) {
-  .section [data-reveal-item], .section .eyebrow, .section .heading, .section .card, .section .appPreview { animation:none!important; opacity:1!important; translate:none!important; }
-  .section .card, .section .heading, .section .eyebrow { transform:none!important; }
+@media (max-width: 1199.98px), (hover: none), (prefers-reduced-motion: reduce) {
+  .stressVisual { overflow-x: auto; scrollbar-width: thin; scrollbar-color: var(--color-line) transparent; }
 }
 
-@media (prefers-reduced-motion:reduce) { .link { transition:none; } .link:hover { transform:none; } }
+.planVisual { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.pathGraphic {
+  position: absolute;
+  top: 44px;
+  right: 40px;
+  display: grid;
+  gap: 14px;
+  width: min(372px, calc(100% - 404px));
+  min-width: 240px;
+}
 
-/* The phone intentionally protrudes below its card. Do not clip this section:
-   iOS can apply horizontal clip bounds to the rotated artwork's vertical layer. */
+@media (min-width: 810px) and (max-width: 1199.98px) {
+  .section { padding: 96px 40px; }
+  .heading { margin-bottom: 56px; }
+  .grid { flex-direction: column; height: auto; }
+  .planningCard { flex: none; height: 480px; }
+  .learningCard { flex: none; height: 560px; }
+  .stressVisual { top: 40px; }
+  .learningCard .statement { max-width: 260px; }
+  .pathGraphic { width: 372px; right: 24px; }
+}
+
+@media (max-width: 809.98px) {
+  .section { padding: 80px 20px; }
+  .heading { margin-bottom: 40px; }
+  .grid { flex-direction: column; height: auto; }
+  .planningCard { flex: none; height: 460px; }
+  .learningCard { flex: none; height: 610px; }
+  .copy { padding: 24px; }
+  .learningCard .statement { max-width: 100%; }
+  .stressVisual {
+    --stress-tile-width: clamp(198px, 65vw, 244px);
+    --stress-gap: 12px;
+    top: 28px;
+    height: 226px;
+  }
+  .pathGraphic { top: 28px; right: auto; left: 50%; width: min(350px, calc(100% - 32px)); min-width: 0; translate: -50% 0; }
+}
+
+@media (max-width: 767px) {
+  .heading { font-size: 28px; line-height: 1.2; }
+}
+
+@media (hover: hover) and (min-width: 1200px) and (prefers-reduced-motion: no-preference) {
+  .card { transition: flex-grow 300ms cubic-bezier(.25, 1, .5, 1); }
+  .planVisual { transition: transform 300ms cubic-bezier(.25, 1, .5, 1); }
+  .grid:has(.planningCard:hover) .planningCard { flex-grow: 2.06; }
+  .grid:has(.planningCard:hover) .learningCard { flex-grow: 1.3; }
+  .grid:has(.learningCard:hover) .planningCard { flex-grow: 1; }
+  .grid:has(.learningCard:hover) .learningCard { flex-grow: 2.6; }
+  .learningCard:hover .planVisual { --path-ring-turn: 38deg; }
+  .grid:has(.planningCard:hover) .planVisual { transform: translateX(260px); }
+}
+
+.section [data-reveal-item][data-reveal="waiting"] { opacity: 0; translate: 0 32px; }
+.section [data-reveal-item][data-reveal="visible"] { animation: about-enter 1000ms cubic-bezier(.22, 1, .36, 1) backwards; }
+.section .learningCard[data-reveal="visible"] { animation-delay: 100ms; }
+.learningCard[data-reveal="waiting"] .planVisual { opacity: 0; translate: 38px 28px; }
+.learningCard[data-reveal="visible"] .planVisual { animation: visual-enter 1100ms cubic-bezier(.22, 1, .36, 1) 280ms backwards; }
+@keyframes about-enter { from { opacity: 0; translate: 0 32px; } to { opacity: 1; translate: 0 0; } }
+@keyframes visual-enter { from { opacity: 0; translate: 38px 28px; } to { opacity: 1; translate: 0 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .section [data-reveal-item], .section .planVisual { animation: none !important; opacity: 1 !important; translate: none !important; }
+}
