@@ -18,7 +18,7 @@ export function HomeAboutSection() {
               <p className={styles.context}>Hausaufgaben, Prüfungen, Lernstoff …</p>
               <div className={styles.statement}>
                 <h3>Wir kennen den Kopf voller Aufgaben.</h3>{" "}
-                <p>Und die Frage: Wo fange ich an?</p>
+                <p>Und das Gefühl, dass alles gleichzeitig ansteht.</p>
               </div>
             </div>
           </article>
@@ -28,7 +28,7 @@ export function HomeAboutSection() {
               <span className={styles.wordmark}><BrandMark />dayova</span>
               <div className={styles.statement}>
                 <h3>Du weißt, was als Nächstes dran ist.</h3>{" "}
-                <p>Dein Stoff wird zum Lernplan, passend zu deinem Alltag.</p>
+                <p>Dein Lernplan passt zu deinem Alltag.</p>
               </div>
             </div>
           </article>
