@@ -12,10 +12,6 @@
 .statement p { color: var(--color-muted); }
 .learningCard .copy { align-self: flex-start; width: 56%; margin-top: 210px; padding: 32px; }
 .learningCard .statement p { color: color-mix(in srgb, var(--dayova-fixed-text) 68%, transparent); }
-.link { --link-ink: var(--color-ink); display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; margin-top: 20px; padding: 7px 12px; border: 1px solid color-mix(in srgb, var(--link-ink) 15%, transparent); border-radius: 999px; background: transparent; color: color-mix(in srgb, var(--link-ink) 75%, transparent); font-size: 12px; font-weight: 500; line-height: 1.4; letter-spacing: 0; text-decoration: none; transition: transform 200ms ease, background-color 200ms ease, border-color 200ms ease, color 200ms ease; }
-.link span { display: grid; place-items: center; flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%; background: color-mix(in srgb, var(--link-ink) 6%, transparent); color: var(--link-ink); }
-.link:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--color-brand) 70%, transparent); background: color-mix(in srgb, var(--link-ink) 6%, transparent); color: var(--link-ink); }
-.link:focus-visible { outline: 2px solid var(--link-ink); outline-offset: 4px; }
 
 /* Concept graphics stay contained at every screen size. */
 .stressVisual { position: relative; height: 210px; overflow: hidden; }
@@ -92,6 +88,4 @@
 @keyframes visual-enter { from { opacity: 0; translate: 38px 28px; } to { opacity: 1; translate: 0 0; } }
 @media (prefers-reduced-motion: reduce) {
   .section [data-reveal-item], .section .planVisual { animation: none !important; opacity: 1 !important; translate: none !important; }
-  .link { transition: none; }
-  .link:hover { transform: none; }
 }
