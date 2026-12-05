@@ -6,10 +6,10 @@
 .container { width: 100%; max-width: 1440px; margin-inline: auto; }
 .heading {
   margin: 0 0 80px;
-  font-size: 80px;
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: -.03em;
+  font-size: clamp(30px, 3.3vw, 46px);
+  font-weight: 600;
+  line-height: 1.18;
+  letter-spacing: -.045em;
 }
 .heading span { color: var(--color-muted); }
 .grid { display: flex; gap: 4px; height: 520px; }
@@ -24,8 +24,7 @@
 .learningCard .copy { gap: 22px; }
 .learningCard .statement { max-width: 300px; }
 .learningCard .statement p { color: color-mix(in srgb, var(--dayova-fixed-text) 58%, transparent); }
-.wordmark { display: inline-flex; height: 16px; align-items: center; gap: 7px; font-size: 22px; font-weight: 700; line-height: 1; letter-spacing: -.045em; }
-.wordmark svg { width: 20px; height: 20px; color: var(--dayova-fixed-primary-strong); }
+.wordmark { display: block; width: 122px; height: auto; }
 
 /* The comparison geometry follows the reference. Artwork remains replaceable. */
 .stressVisual { position: absolute; top: 48px; left: 0; right: 0; height: 204px; overflow: hidden; }
@@ -61,7 +60,7 @@
 
 @media (min-width: 810px) and (max-width: 1199.98px) {
   .section { padding: 96px 40px; }
-  .heading { margin-bottom: 56px; font-size: 56px; }
+  .heading { margin-bottom: 56px; }
   .grid { flex-direction: column; height: auto; }
   .planningCard { flex: none; height: 480px; }
   .learningCard { flex: none; height: 560px; }
@@ -72,7 +71,7 @@
 
 @media (max-width: 809.98px) {
   .section { padding: 80px 20px; }
-  .heading { margin-bottom: 40px; font-size: 40px; }
+  .heading { margin-bottom: 40px; }
   .grid { flex-direction: column; height: auto; }
   .planningCard { flex: none; height: 460px; }
   .learningCard { flex: none; height: 610px; }
@@ -90,8 +89,8 @@
   .today { margin-bottom: 12px; }
 }
 
-@media (max-width: 639px) {
-  .heading { font-size: 32px; }
+@media (max-width: 767px) {
+  .heading { font-size: 28px; line-height: 1.2; }
 }
 
 @media (max-width: 359px) {

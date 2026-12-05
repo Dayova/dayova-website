@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { LearningStressVisual, NextStepVisual } from "./home-about-visuals";
 import { HomeAboutComparison } from "./home-about-comparison";
 import { SectionReveal } from "./section-reveal";
@@ -25,10 +26,16 @@ export function HomeAboutSection() {
           <article data-reveal-item data-comparison-after className={`${styles.card} ${styles.learningCard}`}>
             <NextStepVisual />
             <div className={styles.copy}>
-              <span className={styles.wordmark}><BrandMark />dayova</span>
+              <Image
+                className={styles.wordmark}
+                src="/images/brand/dayova-logo-light.svg"
+                alt="Dayova"
+                width={1057}
+                height={256}
+              />
               <div className={styles.statement}>
-                <h3>Du weißt, was als Nächstes dran ist.</h3>{" "}
-                <p>Dein Lernplan passt zu deinem Alltag.</p>
+                <h3>Deine Woche gibt den Plan vor.</h3>{" "}
+                <p>Dayova verteilt deinen Prüfungsstoff auf deine Lernzeiten.</p>
               </div>
             </div>
           </article>
@@ -37,4 +44,3 @@ export function HomeAboutSection() {
     </SectionReveal>
   );
 }
-import { BrandMark } from "@/components/brand-mark";
