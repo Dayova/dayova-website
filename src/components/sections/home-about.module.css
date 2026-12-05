@@ -26,37 +26,27 @@
 .learningCard .statement p { color: color-mix(in srgb, var(--dayova-fixed-text) 58%, transparent); }
 .wordmark { display: block; width: 122px; height: auto; }
 
-/* The comparison geometry follows the reference. Artwork remains replaceable. */
-.stressVisual { position: absolute; top: 48px; left: 0; right: 0; height: 204px; overflow: hidden; }
-.note { position: absolute; width: 230px; padding: 24px; display: grid; gap: 12px; border: 1px solid var(--color-line); border-radius: 20px; background: var(--color-surface); box-shadow: 0 8px 24px color-mix(in srgb, var(--color-ink) 4%, transparent); }
-.note strong { font-size: 19px; font-weight: 600; letter-spacing: -.035em; }
-.noteLabel { display: block; font-size: 11px; line-height: 1.5; font-weight: 400; color: var(--color-muted); }
-.examNote { top: 16px; left: -20px; transform: rotate(-9deg); }
-.tasksNote { top: 40px; right: -24px; transform: rotate(7deg); }
-.paperLine { display: block; width: 100%; height: 5px; background: var(--color-subtle); border-radius: 4px; }
-.paperLine:last-child { width: 58%; }
-.unchecked { display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--color-muted); }
-.unchecked::before { content: ""; width: 12px; height: 12px; flex: 0 0 auto; border: 1px solid var(--color-line); border-radius: 4px; }
-.question { position: absolute; left: 28px; bottom: 8px; padding: 12px 18px; border: 1px solid var(--color-line); border-radius: 999px; background: var(--color-surface); color: var(--color-muted); font-size: 13px; transform: rotate(-4deg); }
+.stressVisual {
+  position: absolute;
+  top: 48px;
+  left: 0;
+  right: 0;
+  height: 204px;
+  overflow: hidden;
+  container-type: inline-size;
+}
+
 .planVisual { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
-.planTrack { position: absolute; top: 40px; right: 40px; width: min(372px, calc(100% - 404px)); min-width: 240px; display: flex; flex-direction: column; gap: 8px; }
-.planSheet { position: relative; flex: none; width: 100%; border: 1px solid var(--dayova-fixed-border); border-radius: 24px; background: var(--dayova-fixed-surface); color: var(--dayova-fixed-text); box-shadow: 0 16px 48px color-mix(in srgb, var(--dayova-fixed-primary-strong) 10%, transparent); }
-.planHeader { display: flex; align-items: center; gap: 10px; padding: 18px 22px; border-bottom: 1px solid var(--dayova-fixed-border); font-size: 12px; font-weight: 500; }
-.appMark { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; background: var(--dayova-fixed-primary); color: var(--dayova-fixed-text); font-size: 21px; font-weight: 600; letter-spacing: -.08em; }
-.planMenu { margin-left: auto; font-size: 20px; }
-.planBody { padding: 24px 20px; }
-.planSheet .noteLabel { color: var(--dayova-fixed-secondary-text); }
-.today { display: block; margin: 4px 0 24px; font-size: 36px; line-height: 1.2; letter-spacing: -.05em; font-weight: 600; }
-.step { display: flex; align-items: center; position: relative; gap: 12px; padding: 18px 12px; }
-.step + .step { margin-top: 8px; }
-.step strong { display: block; font-size: 12px; line-height: 1.6; font-weight: 500; }
-.stepDot { display: grid; place-items: center; flex: 0 0 auto; width: 24px; height: 24px; border: 1px solid var(--dayova-fixed-border); border-radius: 50%; color: var(--dayova-fixed-secondary-text); font-size: 12px; }
-.currentStep { background: color-mix(in srgb, var(--dayova-fixed-primary-accent) 18%, var(--dayova-fixed-surface)); border: 1px solid color-mix(in srgb, var(--dayova-fixed-primary) 40%, transparent); border-radius: 14px; }
-.currentStep .stepDot { border-color: transparent; background: var(--dayova-fixed-primary); color: var(--dayova-fixed-text); }
-.stepMeta { display: block; margin-top: 6px; font-size: 10px; color: var(--dayova-fixed-secondary-text); }
-.laterStep { opacity: .65; }
-.planFooter { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 18px 22px; border-top: 1px solid var(--dayova-fixed-border); font-size: 10px; color: var(--dayova-fixed-secondary-text); }
-.planFooter span { font-size: 18px; }
+.planTrack {
+  position: absolute;
+  top: 40px;
+  right: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: min(372px, calc(100% - 404px));
+  min-width: 240px;
+}
 
 @media (min-width: 810px) and (max-width: 1199.98px) {
   .section { padding: 96px 40px; }
@@ -78,15 +68,7 @@
   .copy { padding: 24px; }
   .learningCard .statement { max-width: 100%; }
   .stressVisual { top: 40px; }
-  .note { width: 220px; padding: 22px; }
-  .examNote { top: 16px; left: -12px; }
-  .tasksNote { top: 40px; right: -24px; }
   .planTrack { top: 28px; right: auto; left: 50%; width: min(350px, calc(100% - 24px)); min-width: 0; margin-left: max(-175px, calc((100% - 24px) / -2)); }
-  .planSheet + .planSheet { display: none; }
-  .planHeader { padding-block: 14px; }
-  .planBody { padding: 16px 20px; }
-  .planBody > .noteLabel, .planBody > .step:not(.currentStep), .planFooter { display: none; }
-  .today { margin-bottom: 12px; }
 }
 
 @media (max-width: 767px) {
@@ -94,7 +76,7 @@
 }
 
 @media (max-width: 359px) {
-  .stressVisual { height: 160px; }
+  .stressVisual { height: 180px; }
 }
 
 @media (hover: hover) and (min-width: 1200px) and (prefers-reduced-motion: no-preference) {

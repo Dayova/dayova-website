@@ -9,13 +9,14 @@ export function HomeAboutComparison({ children, className }: { children: ReactNo
     const root = ref.current;
     const card = root?.querySelector<HTMLElement>("[data-comparison-after]");
     const track = card?.querySelector<HTMLElement>("[data-comparison-track]");
-    const sheet = track?.firstElementChild;
-    if (!card || !track || !sheet) return;
+    const group = track?.firstElementChild;
+    if (!card || !track || !group) return;
 
     const media = window.matchMedia("(hover: hover) and (min-width: 1200px) and (prefers-reduced-motion: no-preference)");
     let loop: Animation | undefined;
     let settle: Animation | undefined;
-    let period = sheet.getBoundingClientRect().height + 8;
+    const groupGap = () => parseFloat(getComputedStyle(track).rowGap) || 0;
+    let period = group.getBoundingClientRect().height + groupGap();
 
     const offset = () => {
       const transform = getComputedStyle(track).transform;
@@ -30,11 +31,13 @@ export function HomeAboutComparison({ children, className }: { children: ReactNo
     const reset = () => {
       cancel();
       track.style.removeProperty("transform");
+      track.removeAttribute("data-comparison-moving");
     };
     const start = () => {
-      if (!media.matches || period <= 8) return;
+      if (!media.matches || period <= 0) return;
       const current = offset();
       cancel();
+      track.setAttribute("data-comparison-moving", "");
       loop = track.animate(
         [{ transform: "translateY(0px)" }, { transform: `translateY(-${period}px)` }],
         { duration: period / 48 * 1000, iterations: Infinity, easing: "linear" },
@@ -42,7 +45,7 @@ export function HomeAboutComparison({ children, className }: { children: ReactNo
       loop.currentTime = ((-current % period + period) % period) / 48 * 1000;
     };
     const stop = () => {
-      if (!media.matches) return reset();
+      if (!loop) return;
       const current = offset();
       cancel();
       track.style.transform = `translateY(${current}px)`;
@@ -57,7 +60,7 @@ export function HomeAboutComparison({ children, className }: { children: ReactNo
       }).catch(() => { /* Cancellation is expected on re-entry or resize. */ });
     };
     const resize = new ResizeObserver(() => {
-      const nextPeriod = sheet.getBoundingClientRect().height + 8;
+      const nextPeriod = group.getBoundingClientRect().height + groupGap();
       if (Math.abs(nextPeriod - period) < .5) return;
       const current = offset();
       cancel();
@@ -66,7 +69,7 @@ export function HomeAboutComparison({ children, className }: { children: ReactNo
       if (media.matches && card.matches(":hover")) start();
       else reset();
     });
-    resize.observe(sheet);
+    resize.observe(group);
     card.addEventListener("pointerenter", start);
     card.addEventListener("pointerleave", stop);
     media.addEventListener("change", reset);
