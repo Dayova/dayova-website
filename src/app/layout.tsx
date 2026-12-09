@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import { Analytics as VercelAnalytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { AnalyticsConsent } from "@/components/analytics-consent";
+import { homeShareMetadata } from "@/lib/seo";
 import "./dayova-palette.css";
 import "./tokens.css";
 import "./globals.css";
@@ -43,30 +44,7 @@ export const metadata: Metadata = {
       sizes: "180x180",
     },
   },
-  openGraph: {
-    title: "Lernplan-App für Schüler: Prüfungen planen | Dayova",
-    description:
-      "Dayova teilt deinen Prüfungsstoff in Lernschritte und zeigt dir, was heute dran ist.",
-    url: "https://dayova.com",
-    siteName: "Dayova",
-    locale: "de_DE",
-    type: "website",
-    images: [
-      {
-        url: "/images/dayova-hero-app-light.png",
-        width: 1800,
-        height: 1200,
-        alt: "Dayova – persönlicher Lernbegleiter mit Lernplan und Wissensanalyse",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Lernplan-App für Schüler: Prüfungen planen | Dayova",
-    description:
-      "Dayova teilt deinen Prüfungsstoff in Lernschritte und zeigt dir, was heute dran ist.",
-    images: ["/images/dayova-hero-app-light.png"],
-  },
+  ...homeShareMetadata(),
   robots: {
     index: true,
     follow: true,

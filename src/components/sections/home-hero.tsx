@@ -57,14 +57,24 @@ export function HomeHeroSection({
 
         <div className={styles.visual}>
           <div className={styles.mockup} data-hero-devices>
-            <div className={`${styles.device} ${styles.backDevice}`}>
-              <Image src="/images/app-current/path-light.png" alt="Dayova Lernplan" width={1206} height={2440} sizes="(max-width: 767px) 46vw, (max-width: 1200px) 24vw, 340px" loading="eager" className={styles.lightScreen} />
-              <Image src="/images/app-current/path-dark.png" alt="Dayova Lernplan" width={1206} height={2440} sizes="(max-width: 767px) 46vw, (max-width: 1200px) 24vw, 340px" loading="eager" className={styles.darkScreen} />
-            </div>
-            <div className={`${styles.device} ${styles.frontDevice}`}>
-              <Image src="/images/app-current/today-light.png" alt="Dayova Tagesübersicht" width={1206} height={2440} sizes="(max-width: 767px) 46vw, (max-width: 1200px) 24vw, 340px" loading="eager" fetchPriority="high" className={styles.lightScreen} />
-              <Image src="/images/app-current/today-dark.png" alt="Dayova Tagesübersicht" width={1206} height={2440} sizes="(max-width: 767px) 46vw, (max-width: 1200px) 24vw, 340px" loading="eager" fetchPriority="high" className={styles.darkScreen} />
-            </div>
+            <Image
+              src="/images/app-current/hero-phones-light.png"
+              alt="Dayova Tagesübersicht und Lernweg"
+              width={1366}
+              height={1024}
+              sizes="(max-width: 699px) 148vw, (max-width: 1099px) 88vw, 1086px"
+              loading="eager"
+              className={styles.lightScreen}
+            />
+            <Image
+              src="/images/app-current/hero-phones-dark.png"
+              alt="Dayova Tagesübersicht und Lernweg"
+              width={1366}
+              height={1024}
+              sizes="(max-width: 699px) 148vw, (max-width: 1099px) 88vw, 1086px"
+              loading="eager"
+              className={styles.darkScreen}
+            />
           </div>
         </div>
       </div>

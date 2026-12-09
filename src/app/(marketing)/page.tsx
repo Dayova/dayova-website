@@ -10,17 +10,20 @@ import {
   HomeHeroSection,
 } from "@/components/sections/homepage-sections";
 import { siteConfig } from "@/config/site";
-import { createPageMetadata } from "@/lib/seo";
+import { createPageMetadata, homeShareMetadata } from "@/lib/seo";
 
 const homeDescription =
   "Plane deine Prüfungsvorbereitung mit Dayova: Die Lernplanapp verteilt den Stoff auf deine freien Zeiten und zeigt den nächsten Schritt. 14 Tage testen.";
 
-export const metadata: Metadata = createPageMetadata({
-  title: "Lernplanapp für Schüler: Prüfungen planen | Dayova",
-  description: homeDescription,
-  path: "/",
-  absoluteTitle: true,
-});
+export const metadata: Metadata = {
+  ...createPageMetadata({
+    title: "Lernplanapp für Schüler: Prüfungen planen | Dayova",
+    description: homeDescription,
+    path: "/",
+    absoluteTitle: true,
+  }),
+  ...homeShareMetadata(),
+};
 
 const homeStructuredData = {
   "@context": "https://schema.org",

@@ -19,10 +19,12 @@ export function HomeIntro() {
       // without enlarging it far beyond the viewport and creating a long pause.
       setScale((Math.hypot(window.innerWidth, window.innerHeight) / 2 + 24) / 165);
     };
-    const images = Array.from(document.querySelectorAll<HTMLImageElement>('img[src*="dayova-phones"]'));
+    const heroImage = Array.from(
+      document.querySelectorAll<HTMLImageElement>("[data-hero-devices] img"),
+    ).find((image) => image.getClientRects().length > 0);
     const assetsReady = Promise.allSettled([
       document.fonts.ready,
-      ...images.map((image) => image.decode().catch(() => undefined)),
+      heroImage?.decode(),
     ]);
     const boundedWait = new Promise<void>((resolve) => {
       assetTimeout = setTimeout(resolve, 1000);

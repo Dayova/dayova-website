@@ -110,18 +110,23 @@
   top: 28px;
   left: 3%;
   width: min(94%, 600px);
+  aspect-ratio: 755 / 905;
+  overflow: clip;
   filter: drop-shadow(0 24px 22px color-mix(in srgb, var(--dayova-fixed-black) 18%, transparent));
   will-change: translate;
   animation: phones-enter 1150ms cubic-bezier(.22,1,.36,1) 30ms both paused, float 8s ease-in-out 1180ms infinite paused;
 }
 
-.mockup { aspect-ratio:769 / 915; }
-.device { position:absolute; width:53%; padding:1.2%; background:var(--dayova-fixed-text); border:1px solid var(--dayova-fixed-secondary-text); border-radius:15% / 7%; box-shadow:inset 0 0 0 2px var(--dayova-fixed-path3), 0 3px 1px var(--dayova-fixed-black); overflow:hidden; }
-.device img { border-radius:13% / 6%; }
-.frontDevice { z-index:2; top:0; left:3%; transform:rotate(-3deg); }
-.backDevice { z-index:1; top:10%; right:4%; transform:rotate(16deg); }
-.island { position:absolute; top:3.6%; left:36%; width:28%; height:3.5%; border-radius:100px; background:var(--dayova-fixed-black); box-shadow:inset -4px 0 6px var(--dayova-fixed-text); }
-.mockup img { display: block; width: 100%; height: auto; }
+/* Compose the exported phones within the hero by trimming the transparent margins. */
+.mockup img {
+  position: absolute;
+  top: -12%;
+  left: -50%;
+  display: block;
+  width: 181%;
+  max-width: none;
+  height: auto;
+}
 .mockup img.darkScreen { display: none; }
 :global(.dark) .mockup img.lightScreen { display: none; }
 :global(.dark) .mockup img.darkScreen { display: block; }
@@ -215,7 +220,3 @@
 
 /* Keep off-screen entrance artwork from widening narrow viewports. */
 @media(max-width:1050px) { .hero { overflow-x:clip; } }
-
-/* Current exports already include the complete iPhone frame and island. */
-.device { padding: 0; background: transparent; border: 0; border-radius: 0; box-shadow: none; overflow: visible; }
-.device img { border-radius: 0; }

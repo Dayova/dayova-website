@@ -5,11 +5,40 @@ export const siteName = "Dayova";
 export const organizationId = `${siteUrl}/#organization`;
 export const websiteId = `${siteUrl}/#website`;
 export const defaultOgImage = {
-  url: "/images/dayova-hero-app-light.png",
-  width: 1800,
-  height: 1200,
-  alt: "Dayova – persönlicher Lernbegleiter mit Lernplan und Wissensanalyse",
+  url: "/social/dayova-link-light.png",
+  width: 1366,
+  height: 1024,
+  alt: "Tagesübersicht und zwei Lernaufgaben in Dayova",
 };
+
+export function homeShareMetadata(
+  appearance: "light" | "dark" = "light",
+): Pick<Metadata, "openGraph" | "twitter"> {
+  const title = "Dayova zeigt dir, was heute dran ist";
+  const description =
+    "Ein Lernweg für Schule, Studium oder Berufsschule, der zu deinen freien Lernzeiten passt.";
+  const image = appearance === "dark"
+    ? { ...defaultOgImage, url: "/social/dayova-link-dark.png" }
+    : defaultOgImage;
+
+  return {
+    openGraph: {
+      title,
+      description,
+      url: appearance === "dark" ? "/teilen/dunkel" : "/",
+      siteName,
+      locale: "de_DE",
+      type: "website",
+      images: [image],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [image],
+    },
+  };
+}
 
 export type BreadcrumbItem = {
   name: string;
