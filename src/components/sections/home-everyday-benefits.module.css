@@ -121,6 +121,10 @@
 .slider::-moz-range-thumb { width: 29px; height: 4px; border: 0; border-radius: 99px; background: var(--benefits-ink); }
 .slider:focus-visible { outline: 2px solid var(--benefits-ink); outline-offset: 6px; border-radius: 99px; }
 
+@media (min-width: 1100px) and (max-height: 800px) {
+  .frame { gap: 24px; padding-bottom: 16px; }
+}
+
 @media (max-width: 1099px) {
   .section { --section-gutter: 32px; padding-top: 100px; }
   .intro { grid-template-columns: 1fr; gap: 24px; }
