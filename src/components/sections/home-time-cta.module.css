@@ -1,8 +1,8 @@
 .section {
   padding: 80px 40px;
   overflow: hidden;
-  background: #511839;
-  color: #fcf8e8;
+  background: var(--dayova-fixed-text);
+  color: var(--dayova-fixed-surface);
 }
 
 .content {
@@ -33,19 +33,19 @@
   letter-spacing: -.03em;
 }
 .title > span { display: block; }
-.accent { color: #ffacfc; }
+.accent { color: var(--dayova-fixed-primary); }
 
 .intro { position: relative; z-index: 1; width: min(100%, 477px); }
 .description {
   max-width: 403px;
   margin: 0;
-  color: rgb(252 248 232 / 55%);
+  color: rgb(255 255 255 / 55%);
   font-size: 17px;
   font-weight: 500;
   line-height: 1.4;
   letter-spacing: -.01em;
 }
-.description > span { color: #fcf8e8; }
+.description > span { color: var(--dayova-fixed-surface); }
 .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 40px; }
 .section .primary, .secondary {
   display: inline-flex;
@@ -62,13 +62,13 @@
   line-height: 1;
   text-decoration: none;
 }
-.section .primary { background: #ffacfc; color: #511839; }
-.section .primary:hover { background: #ffc4fd; }
-.secondary { background: rgb(252 248 232 / 5%); color: #fcf8e8; }
-.secondary:hover { background: rgb(252 248 232 / 12%); }
-.section .primary:focus-visible, .secondary:focus-visible { outline: 2px solid #fcf8e8; outline-offset: 4px; }
+.section .primary { background: var(--dayova-fixed-primary); color: var(--dayova-fixed-on-primary); }
+.section .primary:hover { background: var(--dayova-fixed-primary-accent); }
+.secondary { background: rgb(255 255 255 / 5%); color: var(--dayova-fixed-surface); }
+.secondary:hover { background: rgb(255 255 255 / 12%); }
+.section .primary:focus-visible, .secondary:focus-visible { outline: 2px solid var(--dayova-fixed-surface); outline-offset: 4px; }
 .chevron { width: 7px; height: 7px; margin-inline: 3px; border-top: 1.5px solid currentColor; border-right: 1.5px solid currentColor; transform: rotate(45deg); opacity: .5; }
-.note { margin: 16px 0 0; color: rgb(252 248 232 / 55%); font-size: 12px; line-height: 1.5; }
+.note { margin: 16px 0 0; color: rgb(255 255 255 / 55%); font-size: 12px; line-height: 1.5; }
 
 .visual { position: absolute; z-index: 0; inset: 0; pointer-events: none; }
 .backdrop {
@@ -79,7 +79,7 @@
   height: 708px;
   border-radius: 100px;
   transform: rotate(-6deg);
-  background: rgb(252 248 232 / 5%);
+  background: color-mix(in srgb, var(--dayova-fixed-primary) 8%, transparent);
 }
 .device {
   position: absolute;
@@ -88,7 +88,7 @@
   width: clamp(300px, 25.48vw, 402px);
   height: 787px;
   border-radius: 68px;
-  background: #fcf8e8;
+  background: var(--dayova-fixed-surface);
 }
 
 @media (max-width: 1099px) {
