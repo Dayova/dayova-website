@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 
+import { HomeFaq } from "@/components/sections/home-faq";
 import { HomeEverydayBenefits } from "@/components/sections/home-everyday-benefits";
 import { JsonLd } from "@/components/seo/json-ld";
 import {
@@ -78,6 +79,7 @@ export default function Home() {
       <HomeAboutSection />
       <HomeEverydayBenefits />
       <HomeDownloadSection />
+      <HomeFaq />
     </>
   );
 }
