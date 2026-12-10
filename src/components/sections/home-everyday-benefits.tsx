@@ -1,75 +1,178 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+
 import { StoreDownloadLink } from "@/components/store-download-link";
 import styles from "./home-everyday-benefits.module.css";
 
 const benefits = [
   {
-    label: "Dein Unterrichtsstoff",
-    title: "Dein Stoff wird überschaubar.",
+    opening: "Dein Stoff,",
+    title: "in kleinen Lernschritten.",
     description:
-      "Dayova teilt deinen Prüfungsstoff in kleine Lernschritte auf. So wird aus vielen Unterlagen eine Vorbereitung, die du Schritt für Schritt angehen kannst.",
-    color: "blue",
+      "Dayova teilt deinen Prüfungsstoff in kleine Lernschritte auf. So gehst du deine Vorbereitung Schritt für Schritt an.",
   },
   {
-    label: "Deine Lernzeiten",
-    title: "Lernen bekommt seinen Platz.",
+    opening: "Deine Lernzeiten,",
+    title: "fest eingeplant.",
     description:
-      "Du legst fest, wann du Zeit hast. Dayova verteilt deinen Stoff auf diese Lernzeiten und berücksichtigt dabei deinen Prüfungstermin.",
-    color: "lilac",
+      "Du legst fest, wann du Zeit hast. Dayova verteilt deinen Stoff auf diese Lernzeiten und berücksichtigt deinen Prüfungstermin.",
   },
   {
-    label: "Dein nächster Schritt",
-    title: "Du weißt, womit du anfängst.",
+    opening: "Dein nächster Schritt,",
+    title: "schon vorbereitet.",
     description:
       "Beim Öffnen siehst du, was heute ansteht. Dein nächster Lernschritt ist vorbereitet, damit du direkt anfangen kannst.",
-    color: "lime",
+  },
+  {
+    opening: "Dein Prüfungstermin,",
+    title: "immer im Blick.",
+    description:
+      "Dayova berücksichtigt deinen Prüfungstermin bei der Planung. So verteilst du deine Vorbereitung auf die Zeit, die dir noch bleibt.",
   },
 ] as const;
 
 export function HomeEverydayBenefits() {
+  const stageRef = useRef<HTMLDivElement>(null);
+  const frameRef = useRef<HTMLDivElement>(null);
+  const railRef = useRef<HTMLDivElement>(null);
+  const scrollLayout = useRef({ enabled: false, distance: 0, top: 0 });
+  const [progress, setProgress] = useState(0);
+
+  useEffect(() => {
+    const stage = stageRef.current;
+    const frame = frameRef.current;
+    const rail = railRef.current;
+    if (!stage || !frame || !rail) return;
+
+    const desktop = window.matchMedia("(min-width: 1100px)");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let animationFrame = 0;
+
+    function syncScroll() {
+      animationFrame = 0;
+      if (!stage || !rail || !scrollLayout.current.enabled) return;
+      const { distance, top } = scrollLayout.current;
+      const fraction = Math.max(0, Math.min(1, (top - stage.getBoundingClientRect().top) / distance));
+      rail.scrollLeft = fraction * distance;
+    }
+
+    function onPageScroll() {
+      if (!animationFrame) animationFrame = window.requestAnimationFrame(syncScroll);
+    }
+
+    function measure() {
+      if (!stage || !frame || !rail) return;
+      const distance = Math.max(0, rail.scrollWidth - rail.clientWidth);
+      const enabled = desktop.matches && !reducedMotion.matches && distance > 0;
+      const top = Math.min(120, window.innerHeight - frame.offsetHeight - 40);
+      scrollLayout.current = { enabled, distance, top };
+      stage.dataset.scrollDriven = String(enabled);
+      stage.style.height = enabled ? `${frame.offsetHeight + distance}px` : "auto";
+      frame.style.top = enabled ? `${top}px` : "auto";
+      if (enabled) syncScroll();
+    }
+
+    const observer = new ResizeObserver(measure);
+    observer.observe(frame);
+    observer.observe(rail);
+    desktop.addEventListener("change", measure);
+    reducedMotion.addEventListener("change", measure);
+    window.addEventListener("resize", measure);
+    window.addEventListener("scroll", onPageScroll, { passive: true });
+    measure();
+    return () => {
+      observer.disconnect();
+      desktop.removeEventListener("change", measure);
+      reducedMotion.removeEventListener("change", measure);
+      window.removeEventListener("resize", measure);
+      window.removeEventListener("scroll", onPageScroll);
+      window.cancelAnimationFrame(animationFrame);
+    };
+  }, []);
+
+  function moveCarousel(value: number) {
+    const rail = railRef.current;
+    const stage = stageRef.current;
+    if (!rail || !stage) return;
+    const fraction = value / 100;
+    rail.scrollLeft = fraction * (rail.scrollWidth - rail.clientWidth);
+    setProgress(value);
+    if (scrollLayout.current.enabled) {
+      const { distance, top } = scrollLayout.current;
+      window.scrollTo({
+        top: window.scrollY + stage.getBoundingClientRect().top - top + fraction * distance,
+        behavior: "instant",
+      });
+    }
+  }
+
   return (
     <section
       id="mehr-zeit-fuer-dich"
       className={styles.section}
       aria-labelledby="everyday-benefits-title"
     >
-      <div className={styles.intro}>
-        <h2 id="everyday-benefits-title" className={styles.heading}>
-          <span>Damit nach der Schule</span>
-          <span className={styles.muted}>noch Zeit für dich bleibt.</span>
-        </h2>
-        <div className={styles.lead}>
-          <p>
-            Dayova teilt deinen Prüfungsstoff ein und plant ihn in deine
-            Lernzeiten. So siehst du, womit du heute anfangen kannst.
-          </p>
-          <StoreDownloadLink className={styles.download}>
-            App herunterladen
-          </StoreDownloadLink>
-        </div>
-      </div>
+      <div ref={stageRef} className={styles.stage}>
+        <div ref={frameRef} className={styles.frame}>
+          <div className={styles.intro}>
+            <h2 id="everyday-benefits-title" className={styles.heading}>
+              <span>Damit nach der Schule</span>
+              <span className={styles.muted}>noch Zeit für dich bleibt.</span>
+            </h2>
+            <div className={styles.lead}>
+              <p>
+                Dayova teilt deinen Prüfungsstoff ein und plant ihn in deine
+                Lernzeiten. So siehst du, womit du heute anfangen kannst.
+              </p>
+              <StoreDownloadLink className={styles.download}>
+                App herunterladen
+              </StoreDownloadLink>
+            </div>
+          </div>
 
-      <div
-        className={styles.rail}
-        role="list"
-        aria-label="Vorteile von Dayova"
-        tabIndex={0}
-      >
-        {benefits.map((benefit, index) => (
-          <article className={styles.card} role="listitem" key={benefit.label}>
-            <div className={`${styles.panel} ${styles[benefit.color]}`}>
-              <span className={styles.label}>{benefit.label}</span>
-              <span className={styles.number} aria-hidden="true">
-                0{index + 1}
-              </span>
-              <span className={styles.shapeOne} aria-hidden="true" />
-              <span className={styles.shapeTwo} aria-hidden="true" />
-            </div>
-            <div className={styles.copy}>
-              <h3>{benefit.title}</h3>
-              <p>{benefit.description}</p>
-            </div>
-          </article>
-        ))}
+          <div
+            ref={railRef}
+            id="everyday-benefits-cards"
+            className={styles.rail}
+            role="list"
+            aria-label="Vorteile von Dayova"
+            tabIndex={0}
+            onScroll={(event) => {
+              const rail = event.currentTarget;
+              const distance = rail.scrollWidth - rail.clientWidth;
+              setProgress(distance > 0 ? (rail.scrollLeft / distance) * 100 : 0);
+            }}
+          >
+            {benefits.map((benefit) => (
+              <article className={styles.card} role="listitem" key={benefit.opening}>
+                <div className={styles.panel} aria-hidden="true" />
+                <div className={styles.copy}>
+                  <h3>
+                    <span className={styles.muted}>{benefit.opening}</span>
+                    <span>{benefit.title}</span>
+                  </h3>
+                  <p>{benefit.description}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+
+          <div className={styles.progress}>
+            <input
+              className={styles.slider}
+              type="range"
+              min="0"
+              max="100"
+              step="0.1"
+              value={progress}
+              aria-label="Karten durchsehen"
+              aria-controls="everyday-benefits-cards"
+              aria-valuetext={`${Math.round(progress)} Prozent`}
+              onChange={(event) => moveCarousel(Number(event.currentTarget.value))}
+            />
+          </div>
+        </div>
       </div>
     </section>
   );
