@@ -179,8 +179,8 @@
   .download.download:hover { transform: none; }
 }
 
-:global(body:has([data-home-intro="complete"])) .copy,
-:global(body:has([data-home-intro="complete"])) .mockup { animation-play-state: running; }
+:global(body:has([data-home-intro="docking"], [data-home-intro="landed"], [data-home-intro="complete"])) .copy,
+:global(body:has([data-home-intro="docking"], [data-home-intro="landed"], [data-home-intro="complete"])) .mockup { animation-play-state: running; }
 
 .hero[data-hero-ready="true"] .copy,
 .hero[data-hero-ready="true"] .mockup { animation-play-state: running; }

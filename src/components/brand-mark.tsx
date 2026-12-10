@@ -2,9 +2,7 @@ type BrandMarkProps = {
   className?: string;
 };
 
-// Identical petals rotated around one center; all tips share the same radius.
-export const brandPetal =
-  "M128 116C99 89 92 57 123.6 17.1Q128 11.3 132.4 17.1C164 57 157 89 128 116Z";
+import { brandPetal } from "./brand-geometry";
 
 export function BrandMark({ className }: BrandMarkProps) {
   return (

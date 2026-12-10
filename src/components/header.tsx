@@ -3,7 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import styles from "./header.module.css";
-import { Brand } from "@/components/brand";
+import { BrandMark } from "@/components/brand-mark";
+import { BrandWordmark } from "@/components/brand-wordmark";
 import { HeaderNavigation } from "@/components/header-navigation";
 import { StoreDownloadLink } from "@/components/store-download-link";
 import { primaryNavigation } from "@/content/navigation";
@@ -43,7 +44,10 @@ export function Header() {
     <header ref={headerRef} className={styles.header} data-hidden={hidden} inert={hidden} onFocusCapture={() => setHidden(false)}>
       <div className={styles.bar}>
         <Link className={styles.brand} href="/" aria-label="Dayova Startseite">
-          <Brand />
+          <span className={styles.brandMark} data-header-brand-mark>
+            <BrandMark />
+          </span>
+          <BrandWordmark />
         </Link>
         <nav className={styles.desktopNavigation} aria-label="Hauptnavigation">
           {primaryNavigation.map((link) => (

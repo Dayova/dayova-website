@@ -37,7 +37,10 @@
   pointer-events: auto;
 }
 
-.brand { display: inline-flex; justify-self: start; border-radius: 8px; }
+.brand { display: inline-flex; align-items: center; gap: 6px; justify-self: start; border-radius: 8px; color: var(--color-ink); }
+.brandMark { display: block; width: 32px; height: 32px; flex: 0 0 32px; color: var(--dayova-fixed-primary); }
+.brandMark svg { display: block; width: 100%; height: 100%; }
+.brand > svg { display: block; flex: 0 0 auto; overflow: visible; }
 .desktopNavigation { display: flex; align-items: center; gap: 6px; }
 .navigationLink {
   display: inline-flex;
@@ -82,15 +85,29 @@
   .header, .navigationLink { transition: none; }
 }
 
+/* Keep the landing letters stationary while the other controls enter. */
 :global(body:has(#home-hero-title)) .bar {
-  animation: header-enter 950ms cubic-bezier(.22,1,.36,1) 0ms both paused;
+  animation: header-panel-enter 700ms ease-out both paused;
 }
-@keyframes header-enter {
-  from { transform: translateY(-120%); opacity: 0; }
+:global(body:has(#home-hero-title)) .desktopNavigation,
+:global(body:has(#home-hero-title)) .actions {
+  animation: header-controls-enter 850ms cubic-bezier(.22,1,.36,1) 90ms both paused;
+}
+:global(body:has([data-home-intro])) .brandMark { opacity: 0; }
+:global(body:has([data-home-intro])) .brand > svg { transform: translateX(-38px); }
+@keyframes header-panel-enter {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes header-controls-enter {
+  from { transform: translateY(-12px); opacity: 0; }
   to { transform: translateY(0); opacity: 1; }
 }
+:global(body:has(#home-hero-title):has([data-home-intro="docking"], [data-home-intro="landed"], [data-home-intro="complete"])) .bar,
+:global(body:has(#home-hero-title):has([data-home-intro="docking"], [data-home-intro="landed"], [data-home-intro="complete"])) .desktopNavigation,
+:global(body:has(#home-hero-title):has([data-home-intro="docking"], [data-home-intro="landed"], [data-home-intro="complete"])) .actions { animation-play-state: running; }
 @media (prefers-reduced-motion: reduce) {
-  :global(body:has(#home-hero-title)) .bar { animation: none; }
+  :global(body:has(#home-hero-title)) .bar,
+  :global(body:has(#home-hero-title)) .desktopNavigation,
+  :global(body:has(#home-hero-title)) .actions { animation: none; }
 }
-
-:global(body:has(#home-hero-title):has([data-home-intro="complete"])) .bar { animation-play-state: running; }
