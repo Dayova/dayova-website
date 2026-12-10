@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 
 import { HomeAppFeatures, HomeLearningExperience } from "@/components/sections/home-app-features";
 import { HomeAdaptiveLearning } from "@/components/sections/home-adaptive-learning";
-import { HomeLearningTransition } from "@/components/sections/home-learning-transition";
 import { JsonLd } from "@/components/seo/json-ld";
 import {
   HomeAboutSection,
@@ -79,7 +78,6 @@ export default function Home() {
       <HomeHeroSection />
       <HomeAboutSection />
       <HomeLearningExperience>
-        <HomeLearningTransition />
         <HomeAppFeatures />
       </HomeLearningExperience>
       <HomeAdaptiveLearning />

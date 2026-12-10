@@ -2,16 +2,9 @@
 
 import { Fragment, type ReactNode, useEffect, useRef } from "react";
 import type { IconSvgElement } from "@hugeicons/react";
-import { BookOpen01Icon, BookOpen02Icon, Calendar03Icon, Clock01Icon, DashboardSquare01Icon, ArrowReloadHorizontalIcon } from "@hugeicons/core-free-icons";
+import { DashboardSquare01Icon, ArrowReloadHorizontalIcon } from "@hugeicons/core-free-icons";
 import { DayovaIcon } from "@/components/ui/huge-icon";
 import styles from "./home-app-features.module.css";
-
-const statementLines = [
-  { start: "Stoff", word: "hochladen.", icon: BookOpen02Icon, motion: "bookMotion" },
-  { start: "Lernzeiten", word: "festlegen.", icon: Clock01Icon, motion: "clockMotion" },
-  { start: "Lernplan", word: "erhalten.", icon: Calendar03Icon, motion: "calendarMotion" },
-] as const;
-
 
 function FeatureIllustration({ screen, alt }: { screen: string; alt: string }) {
   return (
@@ -81,259 +74,7 @@ export function HomeLearningExperience({ children }: { children: ReactNode }) {
   return <div data-learning-experience className={styles.experience}>{children}</div>;
 }
 
-export function DayovaPlanStatement() {
-  const statementRef = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const statement = statementRef.current;
-    const scene = statement?.closest<HTMLElement>("#lernplan-animation");
-    const stage = scene?.querySelector<HTMLElement>("[data-learning-stage]");
-    if (!statement || !scene || !stage) return;
-    const rows = Array.from(statement.querySelectorAll<HTMLElement>("[data-statement-row]"));
-    const traveler = rows[2]!;
-    const heading = statement.querySelector<HTMLElement>("h2")!;
-    const card = statement.querySelector<HTMLElement>("[data-intro-card]")!;
-    const copy = statement.querySelector<HTMLElement>("[data-intro-copy]")!;
-    const visual = statement.querySelector<HTMLElement>("[data-intro-visual]")!;
-    const destination = statement.querySelector<HTMLElement>("[data-plan-card-title]")!;
-    const preference = matchMedia("(prefers-reduced-motion: reduce)");
-    let frame = 0;
-    let lastTime = 0;
-    let progress = 0;
-    let automaticStart: number | undefined;
-    let automaticActive = false;
-    let automaticScrollOrigin = 0;
-    let commandedScrollY: number | undefined;
-    let previousScrollBehavior: string | undefined;
-    const restoreScrollBehavior = () => {
-      if (previousScrollBehavior !== undefined) document.documentElement.style.scrollBehavior = previousScrollBehavior;
-      previousScrollBehavior = undefined;
-    };
-    const ease = (value: number) => {
-      const n = Math.max(0, Math.min(1, value));
-      return n * n * n * (n * (n * 6 - 15) + 10);
-    };
-    const localPosition = (element: HTMLElement) => {
-      let left = 0;
-      let top = 0;
-      let node: HTMLElement | null = element;
-      while (node && node !== statement) {
-        left += node.offsetLeft;
-        top += node.offsetTop;
-        node = node.offsetParent as HTMLElement | null;
-      }
-      return { left, top };
-    };
-    const titleParts = [
-      traveler.querySelectorAll<HTMLElement>("[data-statement-mask]")[0]!,
-      traveler.querySelector<HTMLElement>("[data-statement-slot]")!,
-      traveler.querySelectorAll<HTMLElement>("[data-statement-mask]")[1]!,
-    ];
-    let geometry: { distance: number; top: number; parts: { x: number; y: number; sx: number; sy: number }[] } | undefined;
-    const measure = () => {
-      const surface = card.firstElementChild as HTMLElement;
-      const surfacePosition = localPosition(surface);
-      const headingPosition = localPosition(heading);
-      const originX = surfacePosition.left + surface.offsetWidth / 2 - headingPosition.left;
-      const originY = surfacePosition.top - headingPosition.top;
-      const result = {
-        distance: Math.max(1, scene.offsetHeight - stage.offsetHeight),
-        top: parseFloat(getComputedStyle(stage).top) || 0,
-        parts: titleParts.map((part, index) => {
-          const targetPart = destination.children[index] as HTMLElement;
-          const from = localPosition(part);
-          const to = localPosition(targetPart);
-          const textScale = parseFloat(getComputedStyle(targetPart).fontSize) / parseFloat(getComputedStyle(part).fontSize);
-          return {
-            x: to.left - from.left,
-            y: to.top - from.top,
-            sx: index === 1 ? targetPart.offsetWidth / part.offsetWidth : textScale,
-            sy: index === 1 ? targetPart.offsetHeight / part.offsetHeight : textScale,
-          };
-        }),
-      };
-      heading.style.transformOrigin = `${originX}px ${originY}px`;
-      heading.style.transform = "scale(var(--intro-stack-scale, 1))";
-      return result;
-    };
-    const update = (time: number) => {
-      frame = 0;
-      const ready = scene.dataset.animationState === "complete";
-      // The entrance owns these elements until its compositor timeline finishes.
-      // Do not repeatedly read layout while it is playing.
-      if (!ready && !preference.matches) return;
-      geometry ??= measure();
-      const { distance, top, parts } = geometry;
-      const sceneTop = scene.getBoundingClientRect().top;
-      const scrollProgress = ready && !preference.matches
-        ? Math.max(0, Math.min(1, (top - sceneTop) / distance)) : 0;
-      if (ready && !preference.matches && automaticStart === undefined) {
-        automaticStart = time + 400;
-        automaticScrollOrigin = window.scrollY + sceneTop - top;
-        automaticActive = scrollProgress < .98;
-        if (automaticActive) {
-          previousScrollBehavior = document.documentElement.style.scrollBehavior;
-          document.documentElement.style.scrollBehavior = "auto";
-        }
-      }
-      const automaticProgress = automaticActive
-        ? Math.max(0, Math.min(1, (time - automaticStart!) / 1450)) : 0;
-      const target = automaticActive ? Math.max(scrollProgress, automaticProgress) : scrollProgress;
-      const elapsed = lastTime ? Math.min(64, time - lastTime) : 16.7;
-      lastTime = time;
-      progress += (target - progress) * (1 - Math.exp(-elapsed / 65));
-      if (Math.abs(target - progress) < 0.0005) progress = target;
-      // Autoplay advances the real scroll timeline, so the very first upward
-      // gesture starts at the same position as every later return. No handoff
-      // switches from a completed visual pose back to scroll progress zero.
-      if (automaticActive) {
-        commandedScrollY = automaticScrollOrigin + distance * progress;
-        if (Math.abs(window.scrollY - commandedScrollY) > .1) {
-          window.scrollTo({ top: commandedScrollY, behavior: "auto" });
-        }
-        if (automaticProgress === 1 && progress === 1) { automaticActive = false; restoreScrollBehavior(); }
-      }
-      const fade = ease((progress - 0.03) / 0.47);
-      rows.slice(0, 2).forEach((row, i) => {
-        row.style.opacity = String(1 - fade);
-        row.style.transform = `translate3d(0, ${-fade * (56 + i * 16)}px, 0)`;
-      });
-      const titleSwap = ease((progress - 0.94) / 0.06);
-      traveler.style.opacity = String(1 - titleSwap);
-      destination.style.opacity = String(titleSwap);
-      const movement = ease(progress / 0.94);
-      traveler.style.transform = "none";
-      // Move words and calendar independently from the two-line layout into
-      // their actual final slots. No miniature row or mid-flight layout switch.
-      titleParts.forEach((part, index) => {
-        const pose = parts[index]!;
-        part.style.transformOrigin = "0 0";
-        part.style.transform = `translate3d(${pose.x * movement}px, ${pose.y * movement}px, 0) scale(${1 + (pose.sx - 1) * movement}, ${1 + (pose.sy - 1) * movement})`;
-      });
-      const fill = ease((progress - 0.05) / 0.60);
-      card.style.opacity = String(fill);
-      card.style.transform = `translate3d(0, ${32 * (1 - movement)}px, 0) scale(${0.97 + 0.03 * movement})`;
-      const reveal = ease((progress - 0.28) / 0.50);
-      copy.style.opacity = String(reveal);
-      copy.style.transform = `translate3d(0, ${20 * (1 - reveal)}px, 0)`;
-      visual.style.opacity = String(ease((progress - 0.42) / 0.48));
-      if (progress !== target || automaticActive) frame = requestAnimationFrame(update);
-      else lastTime = 0;
-    };
-    const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
-    const stopAutomatic = () => {
-      if (automaticStart === undefined) return;
-      automaticActive = false;
-      restoreScrollBehavior();
-      schedule();
-    };
-    const stopOnKey = (event: KeyboardEvent) => {
-      if (["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "].includes(event.key)) stopAutomatic();
-    };
-    const onScroll = () => {
-      if (automaticActive && commandedScrollY !== undefined && Math.abs(window.scrollY - commandedScrollY) > 2) {
-        automaticActive = false;
-        restoreScrollBehavior();
-      }
-      schedule();
-    };
-    const invalidate = () => { geometry = undefined; schedule(); };
-    let measuredWidth = window.innerWidth;
-    const resize = () => {
-      if (window.innerWidth < 768 && window.innerWidth === measuredWidth) return;
-      measuredWidth = window.innerWidth;
-      invalidate();
-    };
-    const observer = new MutationObserver(invalidate);
-    observer.observe(scene, { attributes: true, attributeFilter: ["data-animation-state"] });
-    const resizeObserver = new ResizeObserver(invalidate);
-    resizeObserver.observe(card);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("wheel", stopAutomatic, { passive: true });
-    window.addEventListener("touchstart", stopAutomatic, { passive: true });
-    window.addEventListener("keydown", stopOnKey);
-    window.addEventListener("resize", resize);
-    preference.addEventListener("change", schedule);
-    schedule();
-    return () => {
-      cancelAnimationFrame(frame);
-      restoreScrollBehavior();
-      observer.disconnect();
-      resizeObserver.disconnect();
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("wheel", stopAutomatic);
-      window.removeEventListener("touchstart", stopAutomatic);
-      window.removeEventListener("keydown", stopOnKey);
-      window.removeEventListener("resize", resize);
-      preference.removeEventListener("change", schedule);
-    };
-  }, []);
-  return (
-    <div ref={statementRef} className={styles.statement}>
-      <article data-feature-card data-intro-card className={styles.introCardFrame}>
-        <div className={`${styles.surface} ${styles[features[0].color]}`}>
-          <div data-intro-copy className={styles.copy}>
-            <h3>{features[0].title.map((line, index) => <span key={line}>{line}{index === 0 ? " " : null}</span>)}</h3>
-            <p>{features[0].description}</p>
-          </div>
-          <div data-intro-visual className={styles.visual}>
-            <FeatureIllustration screen={features[0].screen} alt={features[0].screenAlt} />
-            <span data-plan-card-title className={`${styles.bigWord} ${styles.planTitle}`} style={{ opacity: 0 }} aria-hidden="true">
-              <span>Lernplan</span>
-              <span className={`${styles.inlineIcon} ${styles.planMotion}`}><DayovaIcon icon={Calendar03Icon} size={56} strokeWidth={1.5} /></span>
-              <span>erhalten.</span>
-            </span>
-          </div>
-        </div>
-      </article>
-      <h2 className={styles.statementTitle}>
-        {statementLines.map((line, index) => {
-          const icon = (
-            <span data-statement-slot className={styles.iconSlot} aria-hidden="true">
-              <span data-statement-icon className={`${styles.statementIcon} ${styles[line.motion]}`}>
-                {index === 0 ? (
-                  <span className={styles.bookFlip}>
-                    <DayovaIcon icon={BookOpen01Icon} size={64} strokeWidth={1.15} />
-                    <DayovaIcon data-book-turning-page className={styles.bookTurningPage} icon={BookOpen02Icon} size={64} strokeWidth={1.15} />
-                  </span>
-                ) : index === 2 ? (
-                  <span className={styles.calendarFlip}>
-                    <DayovaIcon icon={Calendar03Icon} size={64} strokeWidth={1.15} />
-                    <span data-calendar-leaf className={styles.calendarLeaf}>
-                      <svg viewBox="0 10 24 14" fill="none" aria-hidden="true">
-                        <path d="M3 10H21V14C21 17.77 21 19.66 19.83 20.83C18.66 22 16.77 22 13 22H11C7.23 22 5.34 22 4.17 20.83C3 19.66 3 17.77 3 14V10Z" stroke="currentColor" strokeWidth="1.15" strokeLinejoin="round" />
-                        <path d="M7.5 14H7.625M12 14H12.125M16.5 14H16.625M7.5 18H7.625M12 18H12.125" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-                      </svg>
-                    </span>
-                  </span>
-                ) : <DayovaIcon icon={line.icon} size={64} strokeWidth={1.15} />}
-              </span>
-            </span>
-          );
-          return (
-            <span className={styles.statementLine} data-statement-row key={line.word}>
-              <span className={styles.statementLead}>
-                <span data-statement-mask className={styles.wordMask}><span data-statement-word>{index === 1 ? <><span className={styles.desktopStatementWord}>{line.start}</span><span className={styles.mobileStatementWord}>Lernzeit</span></> : line.start}</span></span>
-                {index !== 2 && icon}
-              </span>
-              <span className={styles.statementTail}>
-                {index === 2 && icon}
-                <span data-statement-mask className={styles.wordMask}><span data-statement-word>{line.word}</span></span>
-              </span>
-            </span>
-          );
-        })}
-      </h2>
-
-    </div>
-  );
-}
-
 const features = [
-  {
-    word: ["Lernplan", "erhalten."], title: ["Dein Stoff.", "In kleinen Schritten."],
-    description: "Dayova teilt deinen Stoff in kleine Lernschritte auf und plant sie in deine freien Zeiten ein. Du siehst deinen Lernweg bis zur Prüfung.",
-    icon: Calendar03Icon, color: "blue", screen: "plans", screenAlt: "Illustration: Unterlagen ordnen sich zu einem Lernplan",
-  },
   {
     word: ["Alles", "überblicken."], title: ["App auf. Wissen,", "was heute dran ist."],
     description: "Unter „Heute“ siehst du deine Hausaufgaben, Prüfungen und Lernzeiten. Dein nächster Lernschritt steht schon bereit.",
@@ -357,7 +98,7 @@ export type FeatureCardContent = {
 };
 
 export function HomeAppFeatures({
-  items = features.slice(1),
+  items = features,
   id = "so-funktioniert-dayova",
   labelledBy,
   className = "",
@@ -382,12 +123,7 @@ export function HomeAppFeatures({
       experience.style.removeProperty("--stack-card-height");
       const cardHeight = Math.max(...cards.map((card) => card.offsetHeight));
       experience.style.setProperty("--stack-card-height", `${cardHeight}px`);
-      // All cards share one landing plane and leave together after the last card.
-      const stage = experience.querySelector<HTMLElement>("[data-learning-stage]");
-      // CSS uses svh; innerHeight changes as Safari's toolbar moves. Derive the
-      // landing plane from that same stable viewport instead of chasing it.
-      const stableHeight = stage ? stage.offsetHeight + (parseFloat(getComputedStyle(stage).top) || 0) + 16 : window.innerHeight;
-      const top = Math.max(16, Math.min(96, stableHeight - cardHeight - 24));
+      const top = Math.max(16, Math.min(96, window.innerHeight - cardHeight - 24));
       experience.style.setProperty("--stack-top", `${top}px`);
       tops = cards.map(() => top);
     };
@@ -399,12 +135,9 @@ export function HomeAppFeatures({
       previousTime = time;
       let settling = false;
       const nextTops = cards.map((card) => card.getBoundingClientRect().top);
-      // Once a card is completely covered, keep it covered during the exit.
-      // The introductory scene has a taller sticky container than the cards;
-      // otherwise its first card can emerge above the third on the way out.
+      // Keep covered cards hidden until the stack leaves the viewport.
       const covered = cards.map((_, i) => !preference.matches && nextTops[i + 1] !== undefined && nextTops[i + 1]! <= tops[i]! + .5);
       cards.forEach((card, i) => { card.style.visibility = covered[i] ? "hidden" : "visible"; });
-      experience.style.setProperty("--intro-stack-visibility", covered[0] ? "hidden" : "visible");
       surfaces.forEach((surface, i) => {
         const next = nextTops[i + 1];
         const progress = preference.matches || next === undefined ? 0
@@ -415,7 +148,6 @@ export function HomeAppFeatures({
         surface.style.transform = `translate3d(0, 0, 0) scale(${1 - amounts[i]! * 0.025})`;
         surface.style.setProperty("--stack-shade", String(amounts[i]! * 0.1));
       });
-      experience.style.setProperty("--intro-stack-scale", String(1 - amounts[0]! * 0.025));
       if (settling && visible) frame = requestAnimationFrame(update);
       else previousTime = 0;
     };
