@@ -63,9 +63,24 @@ export function HomeEverydayBenefits() {
 
     function measure() {
       if (!stage || !frame || !rail) return;
+      const panel = rail.firstElementChild?.firstElementChild;
+      if (!(panel instanceof HTMLElement)) return;
+
+      const carouselTop = 112;
+      const bottomSpace = 24;
+      const captionAndControls = frame.offsetHeight - rail.offsetTop - panel.offsetHeight;
+      const availableHeight = window.innerHeight - carouselTop - bottomSpace - captionAndControls;
+      const panelHeight = Math.max(220, Math.min(480, window.innerWidth * (480 / 1420), availableHeight));
+
+      if (desktop.matches) {
+        frame.style.setProperty("--panel-height", `${panelHeight}px`);
+      } else {
+        frame.style.removeProperty("--panel-height");
+      }
+
       const distance = Math.max(0, rail.scrollWidth - rail.clientWidth);
-      const enabled = desktop.matches && !reducedMotion.matches && distance > 0;
-      const top = Math.min(120, window.innerHeight - frame.offsetHeight - 40);
+      const enabled = desktop.matches && !reducedMotion.matches && distance > 0 && availableHeight >= 220;
+      const top = carouselTop - rail.offsetTop;
       scrollLayout.current = { enabled, distance, top };
       stage.dataset.scrollDriven = String(enabled);
       stage.style.height = enabled ? `${frame.offsetHeight + distance}px` : "auto";
@@ -113,24 +128,24 @@ export function HomeEverydayBenefits() {
       className={styles.section}
       aria-labelledby="everyday-benefits-title"
     >
+      <div className={styles.intro}>
+        <h2 id="everyday-benefits-title" className={styles.heading}>
+          <span>Damit nach der Schule</span>
+          <span className={styles.muted}>noch Zeit für dich bleibt.</span>
+        </h2>
+        <div className={styles.lead}>
+          <p>
+            Dayova teilt deinen Prüfungsstoff ein und plant ihn in deine
+            Lernzeiten. So siehst du, womit du heute anfangen kannst.
+          </p>
+          <StoreDownloadLink className={styles.download}>
+            App herunterladen
+          </StoreDownloadLink>
+        </div>
+      </div>
+
       <div ref={stageRef} className={styles.stage}>
         <div ref={frameRef} className={styles.frame}>
-          <div className={styles.intro}>
-            <h2 id="everyday-benefits-title" className={styles.heading}>
-              <span>Damit nach der Schule</span>
-              <span className={styles.muted}>noch Zeit für dich bleibt.</span>
-            </h2>
-            <div className={styles.lead}>
-              <p>
-                Dayova teilt deinen Prüfungsstoff ein und plant ihn in deine
-                Lernzeiten. So siehst du, womit du heute anfangen kannst.
-              </p>
-              <StoreDownloadLink className={styles.download}>
-                App herunterladen
-              </StoreDownloadLink>
-            </div>
-          </div>
-
           <div
             ref={railRef}
             id="everyday-benefits-cards"
