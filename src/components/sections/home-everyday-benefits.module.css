@@ -1,0 +1,161 @@
+.section {
+  --section-gutter: max(28px, calc((100% - 1344px) / 2));
+  padding: clamp(88px, 9vw, 144px) 0 clamp(96px, 10vw, 144px);
+  overflow: hidden;
+  color: var(--color-ink);
+}
+
+.intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.85fr) minmax(260px, 1fr);
+  align-items: end;
+  gap: 48px;
+  width: min(calc(100% - 56px), 1344px);
+  margin: 0 auto 48px;
+}
+
+.heading {
+  margin: 0;
+  font-size: clamp(38px, 4.7vw, 68px);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -.055em;
+  text-wrap: balance;
+}
+
+.heading > span { display: block; }
+.muted { color: var(--color-muted); }
+.lead { padding-bottom: 4px; }
+.lead p {
+  max-width: 400px;
+  margin: 0 0 24px;
+  color: var(--color-muted);
+  font-size: var(--type-section-description);
+  line-height: 1.65;
+}
+
+.download {
+  min-height: 44px;
+  padding: 11px 18px;
+  border-radius: 12px;
+  font-size: 13px;
+}
+
+.rail {
+  display: flex;
+  gap: 24px;
+  padding: 0 var(--section-gutter) 24px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--section-gutter);
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-brand) var(--color-line);
+}
+
+.rail:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: -2px;
+  border-radius: 4px;
+}
+
+.card {
+  flex: 0 0 clamp(340px, 32vw, 460px);
+  min-width: 0;
+  scroll-snap-align: start;
+}
+
+.card:first-child { flex-basis: clamp(480px, 54vw, 760px); }
+
+.panel {
+  position: relative;
+  isolation: isolate;
+  height: clamp(300px, 26vw, 380px);
+  padding: 28px;
+  overflow: hidden;
+  border-radius: 24px;
+  background: var(--panel-color);
+  color: var(--panel-ink);
+}
+
+.blue { --panel-color: #c4eafb; --panel-ink: #275b73; --shape-color: #88c8e9; }
+.lilac { --panel-color: #e4d7f4; --panel-ink: #574369; --shape-color: #c1a6dd; }
+.lime { --panel-color: #e1ebce; --panel-ink: #485c36; --shape-color: #b7cf94; }
+
+.label {
+  position: relative;
+  z-index: 1;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.number {
+  position: absolute;
+  z-index: 1;
+  right: 28px;
+  bottom: 24px;
+  font-size: 64px;
+  font-weight: 500;
+  letter-spacing: -.06em;
+  line-height: 1;
+}
+
+.shapeOne, .shapeTwo { position: absolute; z-index: -1; }
+.shapeOne {
+  width: 310px;
+  height: 310px;
+  left: -52px;
+  bottom: -96px;
+  border-radius: 50%;
+  background: var(--shape-color);
+}
+.shapeTwo {
+  width: 200px;
+  height: 200px;
+  top: 76px;
+  right: 20%;
+  border: 2px solid currentColor;
+  border-radius: 44px;
+  opacity: .25;
+  transform: rotate(16deg);
+}
+.lilac .shapeOne { left: -140px; bottom: -60px; width: 360px; height: 360px; border-radius: 92px; transform: rotate(-22deg); }
+.lilac .shapeTwo { width: 230px; height: 230px; top: 70px; right: -72px; border-radius: 50%; }
+.lime .shapeOne { width: 180px; height: 420px; left: 28px; bottom: -160px; border-radius: 100px; transform: rotate(35deg); }
+.lime .shapeTwo { width: 190px; height: 190px; top: 94px; right: -42px; border-radius: 50%; }
+
+.copy { max-width: 540px; padding: 24px 4px 12px; }
+.copy h3 {
+  max-width: 370px;
+  margin: 0 0 12px;
+  font-size: clamp(24px, 2.15vw, 30px);
+  font-weight: 600;
+  line-height: 1.18;
+  letter-spacing: -.04em;
+  text-wrap: balance;
+}
+.copy p { margin: 0; color: var(--color-muted); font-size: var(--type-section-description); line-height: 1.65; }
+
+@media (max-width: 1099px) {
+  .intro { grid-template-columns: 1fr; gap: 28px; }
+  .heading { max-width: 800px; }
+  .lead { max-width: 560px; }
+  .lead p { max-width: none; }
+}
+
+@media (max-width: 699px) {
+  .section { --section-gutter: 24px; padding: 72px 0 88px; }
+  .intro { width: calc(100% - 48px); gap: 24px; margin-bottom: 32px; }
+  .heading { font-size: clamp(32px, 8.5vw, 46px); line-height: 1.12; }
+  .lead p { margin-bottom: 20px; }
+  .rail { gap: 16px; }
+  .card, .card:first-child { flex-basis: min(84vw, 390px); }
+  .panel { height: 290px; padding: 24px; border-radius: 22px; }
+  .label { font-size: 10px; }
+  .number { right: 24px; bottom: 22px; font-size: 56px; }
+  .blue .shapeTwo { right: -38px; }
+  .copy { padding-top: 20px; }
+  .copy h3 { font-size: 25px; }
+}
