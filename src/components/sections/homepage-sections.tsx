@@ -5,7 +5,7 @@ import {
 } from "@hugeicons/core-free-icons";
 import Image from "next/image";
 
-import { HomeDownloadShowcase } from "@/components/sections/home-download-showcase";
+import { HomeTimeCta } from "@/components/sections/home-time-cta";
 import { FaqAccordionSection } from "@/components/sections/faq-accordion-section";
 import { ButtonLink } from "@/components/ui/button-link";
 import { ProcessTimeline } from "@/components/sections/process-timeline";
@@ -174,7 +174,7 @@ export function HomeProcessSection() {
 }
 
 export function HomeDownloadSection() {
-  return <HomeDownloadShowcase />;
+  return <HomeTimeCta />;
 }
 
 export function HomeFaqSection() {
