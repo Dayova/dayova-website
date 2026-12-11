@@ -1,7 +1,5 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
-import { Download02Icon } from "@hugeicons/core-free-icons";
-import { DayovaIcon } from "@/components/ui/huge-icon";
 import { HomeIntro } from "./home-intro";
 import { StoreDownloadLink } from "@/components/store-download-link";
 import styles from "./home-hero.module.css";
@@ -39,11 +37,8 @@ export function HomeHeroSection({
             {description}
           </p>
           <div className={styles.action}>
-            {actions ?? <StoreDownloadLink variant="dark" className={styles.download}>
-              <span>App herunterladen</span>
-              <span className={styles.downloadIcon} aria-hidden="true">
-                <DayovaIcon icon={Download02Icon} size={20} />
-              </span>
+            {actions ?? <StoreDownloadLink className={styles.download}>
+              App herunterladen
             </StoreDownloadLink>}
           </div>
         </div>
