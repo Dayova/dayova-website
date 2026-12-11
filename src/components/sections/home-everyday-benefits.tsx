@@ -36,7 +36,7 @@ export function HomeEverydayBenefits() {
   const stageRef = useRef<HTMLDivElement>(null);
   const frameRef = useRef<HTMLDivElement>(null);
   const railRef = useRef<HTMLDivElement>(null);
-  const scrollLayout = useRef({ enabled: false, distance: 0, top: 0 });
+  const scrollLayout = useRef({ enabled: false, distance: 0, top: 0, pageTop: 0 });
   const [progress, setProgress] = useState(0);
 
   useEffect(() => {
@@ -52,8 +52,8 @@ export function HomeEverydayBenefits() {
     function syncScroll() {
       animationFrame = 0;
       if (!stage || !rail || !scrollLayout.current.enabled) return;
-      const { distance, top } = scrollLayout.current;
-      const fraction = Math.max(0, Math.min(1, (top - stage.getBoundingClientRect().top) / distance));
+      const { distance, top, pageTop } = scrollLayout.current;
+      const fraction = Math.max(0, Math.min(1, (window.scrollY - pageTop + top) / distance));
       rail.scrollLeft = fraction * distance;
     }
 
@@ -85,7 +85,15 @@ export function HomeEverydayBenefits() {
       const distance = Math.max(0, rail.scrollWidth - rail.clientWidth);
       const enabled = !reducedMotion.matches && distance > 0 && availableHeight >= minimumHeight;
       const top = carouselTop - rail.offsetTop;
-      scrollLayout.current = { enabled, distance, top };
+      const section = stage.closest("section");
+      const stack = section?.parentElement;
+      // The overlay pins the whole section after the carousel finishes. Measure
+      // its natural page position so reversing or using the slider stays exact.
+      const pageTop = section && stack?.hasAttribute("data-overlay-stack")
+        ? window.scrollY + stack.getBoundingClientRect().top +
+          stage.getBoundingClientRect().top - section.getBoundingClientRect().top
+        : window.scrollY + stage.getBoundingClientRect().top;
+      scrollLayout.current = { enabled, distance, top, pageTop };
       stage.dataset.scrollDriven = String(enabled);
       stage.style.height = enabled ? `${frame.offsetHeight + distance}px` : "auto";
       frame.style.top = enabled ? `${top}px` : "auto";
@@ -118,9 +126,9 @@ export function HomeEverydayBenefits() {
     rail.scrollLeft = fraction * (rail.scrollWidth - rail.clientWidth);
     setProgress(value);
     if (scrollLayout.current.enabled) {
-      const { distance, top } = scrollLayout.current;
+      const { distance, top, pageTop } = scrollLayout.current;
       window.scrollTo({
-        top: window.scrollY + stage.getBoundingClientRect().top - top + fraction * distance,
+        top: pageTop - top + fraction * distance,
         behavior: "instant",
       });
     }

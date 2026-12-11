@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 
 import { HomeFinalCta } from "@/components/sections/home-final-cta";
 import { HomeFaq } from "@/components/sections/home-faq";
+import { HomeOverlayStack } from "@/components/sections/home-overlay-stack";
 import { HomeEverydayBenefits } from "@/components/sections/home-everyday-benefits";
 import { JsonLd } from "@/components/seo/json-ld";
 import {
@@ -78,8 +79,10 @@ export default function Home() {
       <JsonLd data={homeStructuredData} />
       <HomeHeroSection />
       <HomeAboutSection />
-      <HomeEverydayBenefits />
-      <HomeDownloadSection />
+      <HomeOverlayStack>
+        <HomeEverydayBenefits />
+        <HomeDownloadSection />
+      </HomeOverlayStack>
       <HomeFaq />
       <HomeFinalCta />
     </>

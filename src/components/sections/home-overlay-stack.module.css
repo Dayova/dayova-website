@@ -1,0 +1,25 @@
+.stack {
+  position: relative;
+  isolation: isolate;
+  display: flow-root;
+  background: var(--dayova-site-paper);
+}
+
+.stack > :last-child {
+  position: relative;
+  z-index: 1;
+  border-radius: 36px 36px 0 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .stack[data-overlay-ready="true"] > :first-child {
+    position: sticky;
+    top: min(0px, calc(100svh - var(--overlay-previous-height)));
+    z-index: 0;
+  }
+  .stack[data-overlay-ready="true"] > :last-child { margin-top: 50svh; }
+}
+
+@media (max-width: 699px) {
+  .stack > :last-child { border-radius: 26px 26px 0 0; }
+}
