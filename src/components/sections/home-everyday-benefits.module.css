@@ -72,6 +72,8 @@
 .card:first-child { flex-basis: clamp(560px, 52.82vw, 900px); }
 .card:last-child { flex-basis: clamp(340px, 31.69vw, 540px); }
 .panel {
+  position: relative;
+  container-type: size;
   height: var(--panel-height, clamp(260px, min(33.8vw, 55svh), 480px));
   flex-shrink: 0;
   overflow: hidden;

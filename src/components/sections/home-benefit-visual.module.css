@@ -1,0 +1,40 @@
+.visual { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.phone {
+  position: absolute;
+  top: 28px;
+  left: 50%;
+  width: clamp(230px, 72cqw, 310px);
+  aspect-ratio: 1206 / 2622;
+  padding: 5px;
+  overflow: hidden;
+  border: 1px solid #52545B;
+  border-radius: 40px;
+  background: #111114;
+  box-shadow: 0 16px 36px rgb(23 44 60 / 16%), 0 2px 6px rgb(23 44 60 / 12%);
+  transform: translateX(-50%);
+}
+.phone img { display: block; width: 100%; height: auto; border-radius: 34px; }
+.steps .primary { top: -70px; left: calc(50% - 135px); width: clamp(220px, 39cqw, 300px); transform: translateX(-50%) rotate(-5deg); }
+.steps .secondary { top: 40px; left: calc(50% + 145px); width: clamp(210px, 37cqw, 280px); transform: translateX(-50%) rotate(5deg); }
+.detail {
+  position: absolute;
+  z-index: 1;
+  bottom: 20px;
+  left: 50%;
+  width: min(84cqw, 340px);
+  aspect-ratio: 1108 / 440;
+  overflow: hidden;
+  border-radius: 30px;
+  background: #372A21;
+  box-shadow: 0 12px 32px rgb(23 44 60 / 18%);
+  transform: translateX(-50%);
+}
+.detail img { position: absolute; top: 0; left: 0; display: block; width: 108.845%; max-width: none; height: auto; transform: translate(-4.063%, -52.86%); }
+.days .primary { top: 24px; transform: translateX(-50%) rotate(3deg); }
+.today .primary { top: 28px; }
+.exam .primary { top: 24px; transform: translateX(-50%) rotate(-3deg); }
+@container (max-width: 499px) {
+  .steps .primary { left: 38%; width: 236px; }
+  .steps .secondary { left: 88%; width: 218px; top: 72px; }
+  .detail { width: min(76cqw, 280px); bottom: 20px; border-radius: 24px; }
+}

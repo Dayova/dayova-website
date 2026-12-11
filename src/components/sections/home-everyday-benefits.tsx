@@ -2,30 +2,35 @@
 
 import { useEffect, useRef, useState } from "react";
 
+import { HomeBenefitVisual } from "./home-benefit-visual";
 import { StoreDownloadLink } from "@/components/store-download-link";
 import styles from "./home-everyday-benefits.module.css";
 
 const benefits = [
   {
     opening: "Dein Stoff,",
+    visual: "steps",
     title: "in kleinen Lernschritten.",
     description:
       "Dayova teilt deinen Prüfungsstoff in kleine Lernschritte auf. So gehst du deine Vorbereitung Schritt für Schritt an.",
   },
   {
     opening: "Deine Lernzeiten,",
+    visual: "days",
     title: "fest eingeplant.",
     description:
       "Du legst fest, wann du Zeit hast. Dayova verteilt deinen Stoff auf diese Lernzeiten und berücksichtigt deinen Prüfungstermin.",
   },
   {
     opening: "Dein nächster Schritt,",
+    visual: "today",
     title: "schon vorbereitet.",
     description:
       "Beim Öffnen siehst du, was heute ansteht. Dein nächster Lernschritt ist vorbereitet, damit du direkt anfangen kannst.",
   },
   {
     opening: "Dein Prüfungstermin,",
+    visual: "exam",
     title: "immer im Blick.",
     description:
       "Dayova berücksichtigt deinen Prüfungstermin bei der Planung. So verteilst du deine Vorbereitung auf die Zeit, die dir noch bleibt.",
@@ -173,7 +178,9 @@ export function HomeEverydayBenefits() {
           >
             {benefits.map((benefit) => (
               <article className={styles.card} role="listitem" key={benefit.opening}>
-                <div className={styles.panel} aria-hidden="true" />
+                <div className={styles.panel}>
+                  <HomeBenefitVisual variant={benefit.visual} />
+                </div>
                 <div className={styles.copy}>
                   <h3>
                     <span className={styles.muted}>{benefit.opening}</span>
