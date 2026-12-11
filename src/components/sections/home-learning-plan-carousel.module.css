@@ -3,7 +3,6 @@
   position: absolute;
   inset: 0 40px 0 auto;
   width: 372px;
-  mask-image: linear-gradient(transparent, black 10px, black calc(100% - 10px), transparent);
   overflow: clip;
 }
 .track {
