@@ -62,7 +62,7 @@
 .actions { display: flex; align-items: center; justify-self: end; gap: 8px; }
 .download.download {
   min-height: 42px;
-  border-radius: 21px;
+  border-radius: var(--dayova-radius-button);
   padding-inline: 20px;
   font-size: 13px;
   white-space: nowrap;

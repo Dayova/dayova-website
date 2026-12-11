@@ -59,6 +59,7 @@
   --dayova-radius-phone: 56px;
   --dayova-radius-pill: 9999px;
   --dayova-radius-control: var(--dayova-radius-md);
+  --dayova-radius-button: 44px;
 
   /* Layout and elevation */
   --dayova-container: 1920px;

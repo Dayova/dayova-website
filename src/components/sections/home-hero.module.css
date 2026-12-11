@@ -70,7 +70,7 @@
   min-height: 52px;
   padding: 12px 22px;
   gap: 16px;
-  border-radius: 999px;
+  border-radius: var(--dayova-radius-button);
   border: 1px solid var(--dayova-fixed-text);
   background: var(--dayova-fixed-text);
   color: var(--dayova-fixed-surface);

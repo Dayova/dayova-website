@@ -41,10 +41,11 @@
 }
 
 .section .download {
-  min-height: 40px;
-  padding: 0 12px;
+  min-height: 48px;
+  padding: 0 20px;
   border: 0;
-  border-radius: 6px;
+  border-radius: var(--dayova-radius-button);
+  corner-shape: var(--dayova-corner-shape);
   background: var(--color-brand);
   color: #1d0613;
   font-size: 15px;

@@ -4858,9 +4858,15 @@ img {
     background-color 180ms var(--dayova-ease);
 }
 
+.button-primary,
+.button-secondary,
+.button-dark {
+  border-radius: var(--dayova-radius-button);
+  corner-shape: var(--dayova-corner-shape);
+}
+
 .button-primary {
   min-height: 48px;
-  border-radius: var(--dayova-radius-pill);
   padding-inline: var(--space-6);
   background: var(--dayova-brand-gradient);
   color: white;
@@ -4869,13 +4875,11 @@ img {
 
 .button-secondary {
   border: 1px solid var(--dayova-brand);
-  border-radius: var(--dayova-radius-pill);
   background: transparent;
   color: var(--dayova-brand-deep);
 }
 
 .button-dark {
-  border-radius: var(--dayova-radius-lg);
   background: var(--dayova-ink);
   color: var(--dayova-page);
 }
