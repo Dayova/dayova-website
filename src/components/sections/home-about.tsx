@@ -1,5 +1,6 @@
 import { SectionReveal } from "./section-reveal";
 import { HomeSubjectCarousel } from "./home-subject-carousel";
+import { HomeLearningPlanCarousel } from "./home-learning-plan-carousel";
 import styles from "./home-about.module.css";
 
 export function HomeAboutSection() {
@@ -21,11 +22,7 @@ export function HomeAboutSection() {
             </div>
           </article>
           <article data-reveal-item className={`${styles.card} ${styles.learningCard}`}>
-            <div className={styles.stackedForms} aria-hidden="true">
-              <div className={`${styles.form} ${styles.fadedForm}`} />
-              <div className={styles.form} />
-              <div className={`${styles.form} ${styles.fadedForm}`} />
-            </div>
+            <HomeLearningPlanCarousel />
             <div className={styles.copy}>
               <h3>Dayova plant deinen Lernstoff ein.<span> Du weißt, was heute dran ist. Damit Zeit für dich bleibt.</span></h3>
             </div>
