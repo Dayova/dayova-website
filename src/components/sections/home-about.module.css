@@ -16,10 +16,12 @@
 .planningCard { background: #f5f0e2; }
 .learningCard { background: var(--dayova-fixed-primary-accent); }
 .copy { position: absolute; z-index: 1; bottom: 0; left: 0; padding: 40px; }
-.copy h3 { margin: 0; font-size: clamp(24px, 1.7vw, 32px); font-weight: 700; line-height: 1.2; letter-spacing: -.025em; }
+.copy h3 { margin: 0; font-size: clamp(24px, 1.7vw, 32px); font-weight: 700; line-height: 1.2; letter-spacing: -.025em; text-wrap: pretty; }
 .copy h3 span { color: rgb(26 26 26 / 50%); }
 .planningCard .copy { width: 100%; }
 .learningCard .copy { width: 50%; }
+.planningCard .copy h3 { max-width: 360px; }
+.learningCard .copy h3 { max-width: 300px; }
 .form { flex-shrink: 0; background: var(--dayova-fixed-surface); border-radius: 24px; corner-shape: var(--dayova-corner-shape); }
 .scatteredForms { position: absolute; top: 48px; left: calc(50% - 150px); display: flex; gap: 8px; width: max-content; transform: translateX(-308px); }
 .scatteredForms .form { width: 300px; height: 204px; }
@@ -44,10 +46,10 @@
   .intro { margin-bottom: 32px; }
   .heading { font-size: clamp(28px, 7.5vw, 40px); }
   .grid { grid-template-columns: minmax(0, 1fr); }
-  .card { height: 460px; }
-  .copy { padding: 24px; }
+  .card { display: flex; flex-direction: column; justify-content: flex-end; height: auto; min-height: 460px; padding-top: 276px; }
+  .copy { position: relative; padding: 24px; }
   .copy h3 { font-size: 24px; }
-  .learningCard { height: 610px; }
+  .learningCard { min-height: 610px; padding-top: 456px; }
   .learningCard .copy { width: 100%; }
   .stackedForms { top: -148px; right: 24px; width: calc(100% - 48px); height: 580px; overflow: hidden; mask-image: linear-gradient(black 95%, transparent); }
   .stackedForms .form { height: 264px; }

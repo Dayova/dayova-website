@@ -20,7 +20,7 @@ export function HomeAboutSection() {
               <div className={styles.form} />
             </div>
             <div className={styles.copy}>
-              <h3>Wir kennen den Kopf<br /><span>voller Aufgaben.</span></h3>
+              <h3>Du willst mit dem Lernen anfangen,<span> aber dein Kopf ist voll und du weißt nicht, was zuerst dran ist.</span></h3>
             </div>
           </article>
           <article data-reveal-item className={`${styles.card} ${styles.learningCard}`}>
@@ -30,7 +30,7 @@ export function HomeAboutSection() {
               <div className={`${styles.form} ${styles.fadedForm}`} />
             </div>
             <div className={styles.copy}>
-              <h3>Du weißt, was als<br /><span>Nächstes dran ist.</span></h3>
+              <h3>Dayova plant deinen Lernstoff ein.<span> Du weißt, was heute dran ist. Damit Zeit für dich bleibt.</span></h3>
             </div>
           </article>
         </div>
