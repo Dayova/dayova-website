@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   Atom02Icon, BookOpen01Icon, BulbIcon, Calculator01Icon, Chemistry01Icon,
   CodeIcon, CreditCardIcon, Dna01Icon, EarthIcon, FootballIcon, GlobeIcon,
@@ -12,32 +12,32 @@ import {
 import { DayovaIcon } from "@/components/ui/huge-icon";
 import styles from "./home-subject-carousel.module.css";
 
-// Same subject and welcome-screen icons as the app, using its canonical palette.
+// Same subject and welcome-screen icons as the app.
 const subjects = [
-  { name: "Mathematik", icon: Calculator01Icon, color: "primary-strong" },
-  { name: "Deutsch", icon: PencilIcon, color: "destructive" },
-  { name: "Englisch", icon: LanguageCircleIcon, color: "info" },
-  { name: "Biologie", icon: Dna01Icon, color: "success" },
-  { name: "Chemie", icon: Chemistry01Icon, color: "praxis" },
-  { name: "Physik", icon: EarthIcon, color: "theorie" },
-  { name: "Geschichte", icon: TimeManagementCircleIcon, color: "wrong" },
-  { name: "Erdkunde", icon: MapsCircle01Icon, color: "praxis" },
-  { name: "Sozialkunde", icon: Mic01Icon, color: "secondary" },
-  { name: "Informatik", icon: CodeIcon, color: "primary-strong" },
-  { name: "Kunst", icon: PaintBrush01Icon, color: "hausaufgabe" },
-  { name: "Musik", icon: MusicNote01Icon, color: "ueben" },
-  { name: "Sport", icon: FootballIcon, color: "wrong" },
-  { name: "Astronomie", icon: Telescope01Icon, color: "theorie" },
-  { name: "Umwelt", icon: Plant04Icon, color: "success" },
-  { name: "Ethik", icon: BulbIcon, color: "info" },
-  { name: "Wirtschaft", icon: CreditCardIcon, color: "praxis" },
-  { name: "Weitere Fächer", icon: BookOpen01Icon, color: "primary-strong" },
-  { name: "Gestalten", icon: PaintBoardIcon, color: "hausaufgabe" },
-  { name: "Naturwissenschaften", icon: Atom02Icon, color: "theorie" },
-  { name: "Algebra", icon: SquareRootSquareIcon, color: "primary-strong" },
-  { name: "Antike", icon: GreekHelmetIcon, color: "wrong" },
-  { name: "Geografie", icon: GlobeIcon, color: "praxis" },
-  { name: "Eigene Fächer", icon: SparklesIcon, color: "secondary" },
+  { name: "Mathematik", icon: Calculator01Icon },
+  { name: "Deutsch", icon: PencilIcon },
+  { name: "Englisch", icon: LanguageCircleIcon },
+  { name: "Biologie", icon: Dna01Icon },
+  { name: "Chemie", icon: Chemistry01Icon },
+  { name: "Physik", icon: EarthIcon },
+  { name: "Geschichte", icon: TimeManagementCircleIcon },
+  { name: "Erdkunde", icon: MapsCircle01Icon },
+  { name: "Sozialkunde", icon: Mic01Icon },
+  { name: "Informatik", icon: CodeIcon },
+  { name: "Kunst", icon: PaintBrush01Icon },
+  { name: "Musik", icon: MusicNote01Icon },
+  { name: "Sport", icon: FootballIcon },
+  { name: "Astronomie", icon: Telescope01Icon },
+  { name: "Umwelt", icon: Plant04Icon },
+  { name: "Ethik", icon: BulbIcon },
+  { name: "Wirtschaft", icon: CreditCardIcon },
+  { name: "Weitere Fächer", icon: BookOpen01Icon },
+  { name: "Gestalten", icon: PaintBoardIcon },
+  { name: "Naturwissenschaften", icon: Atom02Icon },
+  { name: "Algebra", icon: SquareRootSquareIcon },
+  { name: "Antike", icon: GreekHelmetIcon },
+  { name: "Geografie", icon: GlobeIcon },
+  { name: "Eigene Fächer", icon: SparklesIcon },
 ];
 
 export function HomeSubjectCarousel() {
@@ -58,11 +58,12 @@ export function HomeSubjectCarousel() {
         <div className={styles.track} aria-hidden="true">
           {[0, 1].map((copy) => (
             <div className={styles.group} key={copy}>
-              {subjects.map(({ name, icon, color }) => (
-                <div className={styles.tile} key={name} data-subject={name}
-                  style={{ "--subject-color": `var(--dayova-fixed-${color})` } as CSSProperties}>
-                  <DayovaIcon icon={icon} size={80} strokeWidth={1.8} />
-                  <span>{name}</span>
+              {subjects.map(({ name, icon }) => (
+                <div className={styles.tile} key={name} data-subject={name}>
+                  <span className={styles.iconWell}>
+                    <DayovaIcon icon={icon} size={80} strokeWidth={1.8} />
+                  </span>
+                  <span className={styles.label}>{name}</span>
                 </div>
               ))}
             </div>
