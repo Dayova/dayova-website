@@ -5,7 +5,7 @@
   height: 220px;
 }
 .window { height: 100%; padding-block: 8px; overflow: clip; }
-.track { display: flex; width: max-content; margin-left: calc(50% - 314px); animation: subjects-travel 278s linear infinite; animation-play-state: paused; }
+.track { display: flex; width: max-content; margin-left: calc(50% - 314px); animation: subjects-travel 308s linear infinite; animation-play-state: paused; }
 .group { display: flex; gap: var(--tile-gap); padding-right: var(--tile-gap); }
 .carousel[data-active="true"] .track { animation-play-state: running; }
 .tile {
@@ -15,17 +15,12 @@
   width: 204px;
   height: 204px;
   flex-shrink: 0;
-  border: 1px solid color-mix(in srgb, var(--subject-icon) 20%, var(--subject-bg));
+  border: 1px solid color-mix(in srgb, var(--subject-icon) 20%, var(--subject-start));
   border-radius: 32%;
-  background: var(--subject-bg);
+  background: linear-gradient(135deg, var(--subject-start), var(--subject-end));
   color: var(--subject-icon);
   box-shadow: inset 0 1px 1px rgb(255 255 255 / 40%), 0 2px 4px rgb(23 44 60 / 6%);
 }
-.tile[data-tone="blue"] { --subject-bg: #89D9F3; --subject-icon: #006CCF; }
-.tile[data-tone="green"] { --subject-bg: #98E27D; --subject-icon: #08732B; }
-.tile[data-tone="yellow"] { --subject-bg: #FFD35C; --subject-icon: #9B5A00; }
-.tile[data-tone="coral"] { --subject-bg: #FFB6A6; --subject-icon: #CF4328; }
-.tile[data-tone="pink"] { --subject-bg: #F7B6EB; --subject-icon: #CB1581; }
 @supports (corner-shape: superellipse(2)) {
   .tile {
     border-radius: 50%;

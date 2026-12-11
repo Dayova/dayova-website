@@ -31,7 +31,7 @@
 @media (min-width: 768px) and (max-width: 1100px) {
   .copy { padding: 28px; }
   .copy h3 { font-size: 24px; }
-  .learningCard .copy { width: 53%; }
+  .learningCard .copy { width: 100%; }
 }
 
 @media (max-width: 767px) {
@@ -41,6 +41,7 @@
   .card { display: flex; flex-direction: column; justify-content: flex-end; height: auto; min-height: 460px; padding-top: 276px; }
   .copy { position: relative; padding: 24px; }
   .copy h3 { font-size: 24px; }
+  .learningCard { min-height: 610px; padding-top: 456px; }
   .learningCard .copy { width: 100%; }
 }
 
