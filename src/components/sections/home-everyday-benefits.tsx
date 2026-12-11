@@ -66,20 +66,24 @@ export function HomeEverydayBenefits() {
       const panel = rail.firstElementChild?.firstElementChild;
       if (!(panel instanceof HTMLElement)) return;
 
-      const carouselTop = 112;
-      const bottomSpace = 24;
+      const carouselTop = desktop.matches ? 112 : 96;
+      const bottomSpace = desktop.matches ? 24 : 16;
+      const minimumHeight = desktop.matches ? 220 : 160;
       const captionAndControls = frame.offsetHeight - rail.offsetTop - panel.offsetHeight;
       const availableHeight = window.innerHeight - carouselTop - bottomSpace - captionAndControls;
-      const panelHeight = Math.max(220, Math.min(480, window.innerWidth * (480 / 1420), availableHeight));
 
       if (desktop.matches) {
+        const panelHeight = Math.max(minimumHeight, Math.min(480, window.innerWidth * (480 / 1420), availableHeight));
         frame.style.setProperty("--panel-height", `${panelHeight}px`);
       } else {
-        frame.style.removeProperty("--panel-height");
+        const maximumHeight = window.innerWidth < 700 ? 400 : 480;
+        const reservedHeight = carouselTop + bottomSpace + captionAndControls;
+        // The small viewport stays stable when a mobile browser hides its address bar.
+        frame.style.setProperty("--panel-height", `clamp(${minimumHeight}px, calc(100svh - ${reservedHeight}px), ${maximumHeight}px)`);
       }
 
       const distance = Math.max(0, rail.scrollWidth - rail.clientWidth);
-      const enabled = desktop.matches && !reducedMotion.matches && distance > 0 && availableHeight >= 220;
+      const enabled = !reducedMotion.matches && distance > 0 && availableHeight >= minimumHeight;
       const top = carouselTop - rail.offsetTop;
       scrollLayout.current = { enabled, distance, top };
       stage.dataset.scrollDriven = String(enabled);
@@ -130,7 +134,7 @@ export function HomeEverydayBenefits() {
     >
       <div className={styles.intro}>
         <h2 id="everyday-benefits-title" className={styles.heading}>
-          <span>Damit nach der Schule</span>
+          <span>Damit nach der Schule</span>{" "}
           <span className={styles.muted}>noch Zeit für dich bleibt.</span>
         </h2>
         <div className={styles.lead}>
