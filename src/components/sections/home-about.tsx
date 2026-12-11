@@ -24,9 +24,11 @@ export function HomeAboutSection() {
           </article>
           <article data-reveal-item data-comparison-card="plans" tabIndex={0}
             aria-labelledby="learning-solution-title" className={`${styles.card} ${styles.learningCard}`}>
-            <HomeLearningPlanCarousel />
-            <div className={styles.copy}>
-              <h3 id="learning-solution-title">Dayova plant deinen Lernstoff ein.<span> Du weißt, was heute dran ist. Damit Zeit für dich bleibt.</span></h3>
+            <div className={styles.learningContent}>
+              <HomeLearningPlanCarousel />
+              <div className={styles.copy}>
+                <h3 id="learning-solution-title">Dayova plant deinen Lernstoff ein.<span> Du weißt, was heute dran ist. Damit Zeit für dich bleibt.</span></h3>
+              </div>
             </div>
           </article>
         </div>

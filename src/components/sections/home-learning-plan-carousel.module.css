@@ -3,8 +3,6 @@
   position: absolute;
   inset: 0 40px 0 auto;
   width: 372px;
-  translate: var(--plan-shift, 0px) 0;
-  transition: translate 300ms cubic-bezier(.25, 1, .5, 1);
   mask-image: linear-gradient(transparent, black 10px, black calc(100% - 10px), transparent);
   overflow: clip;
 }
@@ -56,4 +54,4 @@
 @media (max-width: 767px) {
   .carousel { inset: 0 auto auto 50%; width: 350px; height: 400px; translate: -50% 0; }
 }
-@media (prefers-reduced-motion: reduce) { .carousel { transition: none; } .track { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .track { animation: none; } }
