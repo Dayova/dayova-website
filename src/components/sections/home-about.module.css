@@ -9,7 +9,7 @@
 .container { width: 100%; max-width: 1920px; margin-inline: auto; }
 .intro { margin-bottom: 48px; }
 .eyebrow { display: block; margin-bottom: 12px; color: var(--dayova-site-muted); font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
-.heading { margin: 0; font-size: clamp(36px, 4vw, 64px); font-weight: 700; line-height: 1.08; letter-spacing: -.035em; }
+.heading { margin: 0; font-size: var(--dayova-site-section-title-size); font-weight: 700; line-height: 1.08; letter-spacing: -.035em; }
 .heading span { color: var(--dayova-site-heading-muted); }
 .grid { display: grid; grid-template-columns: minmax(0, .386fr) minmax(0, .614fr); gap: 4px; }
 .card { position: relative; min-width: 0; height: 520px; overflow: hidden; border-radius: 8px; }
@@ -44,7 +44,6 @@
 @media (max-width: 767px) {
   .section { --section-gutter: 20px; padding-top: 80px; }
   .intro { margin-bottom: 32px; }
-  .heading { font-size: clamp(28px, 7.5vw, 40px); }
   .grid { grid-template-columns: minmax(0, 1fr); }
   .card { display: flex; flex-direction: column; justify-content: flex-end; height: auto; min-height: 460px; padding-top: 276px; }
   .copy { position: relative; padding: 24px; }

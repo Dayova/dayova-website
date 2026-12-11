@@ -22,7 +22,7 @@
 
 .heading {
   margin: 0;
-  font-size: clamp(48px, 5vw, 80px);
+  font-size: var(--dayova-site-section-title-size);
   font-weight: 700;
   line-height: 1;
   letter-spacing: -.03em;
@@ -130,7 +130,6 @@
 @media (max-width: 1099px) {
   .section { --section-gutter: 32px; padding-top: 100px; }
   .intro { grid-template-columns: 1fr; gap: 24px; }
-  .heading { font-size: 64px; }
   .lead p { max-width: 505px; }
   .card:first-child { flex-basis: 600px; }
   .panel { height: var(--panel-height, clamp(280px, 48svh, 480px)); }
@@ -142,7 +141,7 @@
   .section { --section-gutter: 24px; padding-top: 72px; padding-bottom: 24px; }
   .frame { gap: 32px; padding-bottom: 24px; }
   .intro { margin-bottom: 32px; }
-  .heading { font-size: clamp(32px, 8.6vw, 48px); line-height: 1.05; }
+  .heading { line-height: 1.05; }
   .rail { gap: 16px; }
   .card, .card:first-child, .card:last-child { flex-basis: min(84vw, 420px); }
   .panel { height: var(--panel-height, clamp(260px, 48svh, 400px)); }

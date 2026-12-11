@@ -27,7 +27,7 @@
 }
 .title {
   margin: 0;
-  font-size: clamp(52px, 5.63vw, 80px);
+  font-size: var(--dayova-site-section-title-size);
   font-weight: 700;
   line-height: 1;
   letter-spacing: -.03em;
@@ -85,7 +85,6 @@
 @media (max-width: 1099px) {
   .section { padding: 72px 32px; }
   .heading { width: 65%; }
-  .title { font-size: 64px; }
   .intro { max-width: 45%; }
   .device { left: 65%; width: 320px; }
 }
@@ -95,7 +94,6 @@
   .content { min-height: 0; gap: 64px; }
   .heading { width: 100%; }
   .eyebrow { margin-bottom: 32px; }
-  .title { font-size: clamp(38px, 10.25vw, 60px); }
   .intro { width: 100%; max-width: 100%; }
   .description { max-width: 403px; }
   .actions { margin-top: 32px; }

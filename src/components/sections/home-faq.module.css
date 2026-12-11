@@ -8,7 +8,7 @@
 .intro { position: sticky; top: var(--faq-pin-top); }
 .title {
   margin: 0;
-  font-size: clamp(40px, 3.94vw, 56px);
+  font-size: var(--dayova-site-section-title-size);
   font-weight: 700;
   line-height: 1;
   letter-spacing: -.03em;
@@ -63,13 +63,12 @@
   .section { padding: 100px 32px; }
   .content { grid-template-columns: 1fr; gap: 64px; }
   .intro, .list { position: static; }
-  .title { font-size: 48px; }
   .questionsWindow::after { display: none; }
 }
 @media (max-width: 699px) {
   .section { padding: 72px 24px; }
   .content { gap: 48px; }
-  .title { font-size: clamp(30px, 8vw, 44px); line-height: 1.05; }
+  .title { line-height: 1.05; }
   .description { margin-top: 32px; font-size: 16px; }
   .toggle { min-height: 44px; gap: 24px; }
   .answer p { padding-right: 0; }

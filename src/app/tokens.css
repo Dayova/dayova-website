@@ -13,6 +13,7 @@
   --dayova-site-on-dark: #F7FAFC;
   --dayova-site-muted-on-dark: #BACAD5;
   --dayova-site-primary: var(--dayova-fixed-primary);
+  --dayova-site-section-title-size: clamp(40px, 3.94vw, 56px);
 
   color-scheme: light;
 
@@ -118,4 +119,12 @@
   :root {
     --dayova-section: var(--space-16);
   }
+}
+
+@media (max-width: 1099px) {
+  :root { --dayova-site-section-title-size: 48px; }
+}
+
+@media (max-width: 699px) {
+  :root { --dayova-site-section-title-size: clamp(30px, 8vw, 44px); }
 }
