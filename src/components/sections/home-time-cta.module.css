@@ -72,16 +72,6 @@
 .note { margin: 16px 0 0; color: var(--dayova-site-muted-on-dark); font-size: 12px; line-height: 1.5; }
 
 .visual { position: absolute; z-index: 0; inset: 0; pointer-events: none; }
-.backdrop {
-  position: absolute;
-  top: 171px;
-  left: 49%;
-  width: 1407px;
-  height: 708px;
-  border-radius: 100px;
-  transform: rotate(-6deg);
-  background: color-mix(in srgb, var(--dayova-fixed-primary) 7%, transparent);
-}
 .device {
   position: absolute;
   top: 37px;
@@ -98,7 +88,6 @@
   .title { font-size: 64px; }
   .intro { max-width: 45%; }
   .device { left: 65%; width: 320px; }
-  .backdrop { left: 55%; }
 }
 
 @media (max-width: 699px) {

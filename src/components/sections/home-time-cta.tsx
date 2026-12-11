@@ -33,7 +33,6 @@ export function HomeTimeCta() {
         </div>
 
         <div className={styles.visual} aria-hidden="true">
-          <div className={styles.backdrop} />
           <div className={styles.device} />
         </div>
       </div>
