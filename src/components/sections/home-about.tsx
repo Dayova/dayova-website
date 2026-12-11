@@ -1,4 +1,5 @@
 import { SectionReveal } from "./section-reveal";
+import { HomeSubjectCarousel } from "./home-subject-carousel";
 import styles from "./home-about.module.css";
 
 export function HomeAboutSection() {
@@ -14,11 +15,7 @@ export function HomeAboutSection() {
         </div>
         <div className={styles.grid}>
           <article data-reveal-item className={`${styles.card} ${styles.planningCard}`}>
-            <div className={styles.scatteredForms} aria-hidden="true">
-              <div className={styles.form} />
-              <div className={styles.form} />
-              <div className={styles.form} />
-            </div>
+            <HomeSubjectCarousel />
             <div className={styles.copy}>
               <h3>Du willst mit dem Lernen anfangen,<span> aber dein Kopf ist voll und du weißt nicht, was zuerst dran ist.</span></h3>
             </div>
