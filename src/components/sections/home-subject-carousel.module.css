@@ -5,7 +5,7 @@
   height: 220px;
 }
 .window { height: 100%; padding-block: 8px; overflow: clip; }
-.track { display: flex; width: max-content; margin-left: calc(50% - 314px); animation: subjects-travel 180s linear infinite; animation-play-state: paused; }
+.track { display: flex; width: max-content; margin-left: calc(50% - 314px); animation: subjects-travel 278s linear infinite; animation-play-state: paused; }
 .group { display: flex; gap: var(--tile-gap); padding-right: var(--tile-gap); }
 .carousel[data-active="true"] .track { animation-play-state: running; }
 .tile {
@@ -18,20 +18,25 @@
   width: 204px;
   height: 204px;
   flex-shrink: 0;
-  border: 1px solid #55565B;
+  border: 1px solid color-mix(in srgb, var(--subject-icon) 20%, var(--subject-bg));
   border-radius: 58px;
   corner-shape: var(--dayova-corner-shape);
-  background: linear-gradient(140deg, #45464B 0%, #34353A 48%, #24252A 100%);
-  color: #C8C9CD;
-  box-shadow: inset 1px 1px 1px rgb(255 255 255 / 27%), inset -1px -1px 1px rgb(0 0 0 / 35%), 0 3px 6px rgb(0 0 0 / 12%);
+  background: var(--subject-bg);
+  color: var(--subject-icon);
+  box-shadow: inset 0 1px 1px rgb(255 255 255 / 40%), 0 2px 4px rgb(23 44 60 / 6%);
 }
+.tile[data-tone="blue"] { --subject-bg: #89D9F3; --subject-icon: #006CCF; }
+.tile[data-tone="green"] { --subject-bg: #98E27D; --subject-icon: #08732B; }
+.tile[data-tone="yellow"] { --subject-bg: #FFD35C; --subject-icon: #9B5A00; }
+.tile[data-tone="coral"] { --subject-bg: #FFB6A6; --subject-icon: #CF4328; }
+.tile[data-tone="pink"] { --subject-bg: #F7B6EB; --subject-icon: #CB1581; }
 .iconWell {
   display: grid;
   place-items: center;
   width: 150px;
   height: 118px;
 }
-.iconWell svg { width: 72px; height: 72px; filter: drop-shadow(0 1px 0 rgb(0 0 0 / 35%)); }
-.label { max-width: 90%; font-size: 12px; font-weight: 500; line-height: 1.2; text-align: center; }
+.iconWell svg { width: 72px; height: 72px; }
+.label { color: #243746; max-width: 90%; font-size: 12px; font-weight: 500; line-height: 1.2; text-align: center; }
 @keyframes subjects-travel { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) { .track { animation: none; } }
