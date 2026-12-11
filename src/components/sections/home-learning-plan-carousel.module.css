@@ -5,7 +5,7 @@
   width: 372px;
   translate: var(--plan-shift, 0px) 0;
   transition: translate 300ms cubic-bezier(.25, 1, .5, 1);
-  mask-image: linear-gradient(transparent, black 8%, black 92%, transparent);
+  mask-image: linear-gradient(transparent, black 10px, black calc(100% - 10px), transparent);
   overflow: clip;
 }
 .track {
