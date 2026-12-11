@@ -14,7 +14,7 @@
 .grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4px; transition: grid-template-columns 300ms cubic-bezier(.25, 1, .5, 1); }
 .card { --comparison-motion: paused; position: relative; min-width: 0; height: 520px; overflow: hidden; border-radius: 8px; }
 .planningCard { background: var(--dayova-site-raised); }
-.learningCard { background: var(--dayova-interactive-gradient); }
+.learningCard { background: var(--dayova-site-accent-soft); }
 .learningContent { position: absolute; inset: 0 auto 0 0; width: 100%; min-width: 792px; }
 .copy { position: absolute; z-index: 1; bottom: 0; left: 0; padding: 40px; }
 .copy h3 { margin: 0; font-size: clamp(24px, 1.7vw, 32px); font-weight: 700; line-height: 1.2; letter-spacing: -.025em; overflow-wrap: break-word; }
@@ -22,7 +22,6 @@
 .planningCard .copy, .learningCard .copy { width: 100%; }
 .planningCard .copy h3 { max-width: 360px; }
 .learningCard .copy h3 { max-width: 300px; }
-.learningCard .copy h3 span { color: var(--dayova-site-navy); }
 
 @media (hover: hover) and (pointer: fine) {
   .card:hover,
