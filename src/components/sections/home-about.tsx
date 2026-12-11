@@ -26,9 +26,9 @@ export function HomeAboutSection() {
             aria-labelledby="learning-solution-title" className={`${styles.card} ${styles.learningCard}`}>
             <div className={styles.learningContent}>
               <HomeLearningPlanCarousel />
-              <div className={styles.copy}>
-                <h3 id="learning-solution-title">Dayova plant deinen Lernstoff ein.<span> Du weißt, was heute dran ist. Damit Zeit für dich bleibt.</span></h3>
-              </div>
+            </div>
+            <div className={styles.copy}>
+              <h3 id="learning-solution-title">Dayova plant deinen Lernstoff ein.<span> Du weißt, was heute dran ist. Damit Zeit für dich bleibt.</span></h3>
             </div>
           </article>
         </div>
