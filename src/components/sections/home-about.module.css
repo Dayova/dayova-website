@@ -11,15 +11,15 @@
 .eyebrow { display: block; margin-bottom: 12px; color: var(--dayova-site-muted); font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
 .heading { margin: 0; font-size: var(--dayova-site-section-title-size); font-weight: 700; line-height: 1.08; letter-spacing: -.035em; }
 .heading span { color: var(--dayova-site-heading-muted); }
-.grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4px; transition: grid-template-columns 650ms cubic-bezier(.22, 1, .36, 1); }
+.grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 2.06fr); gap: 4px; transition: grid-template-columns 300ms cubic-bezier(.25, 1, .5, 1); }
 .card { --comparison-motion: paused; position: relative; min-width: 0; height: 520px; overflow: hidden; border-radius: 8px; }
 .planningCard { background: var(--dayova-site-raised); }
 .learningCard { background: var(--dayova-site-accent-soft); }
 .copy { position: absolute; z-index: 1; bottom: 0; left: 0; padding: 40px; }
 .copy h3 { margin: 0; font-size: clamp(24px, 1.7vw, 32px); font-weight: 700; line-height: 1.2; letter-spacing: -.025em; text-wrap: pretty; }
 .copy h3 span { color: var(--dayova-site-heading-muted); }
-.planningCard .copy { width: 100%; }
-.learningCard .copy { width: 50%; }
+.planningCard .copy { width: 440px; }
+.learningCard .copy { width: 380px; }
 .planningCard .copy h3 { max-width: 360px; }
 .learningCard .copy h3 { max-width: 300px; }
 
@@ -28,24 +28,18 @@
   .grid:not(:has(.card:hover)) .card:focus-visible { --comparison-motion: running; }
   .card:focus-visible { outline: 3px solid var(--dayova-site-ink); outline-offset: -3px; }
 }
-@media (min-width: 1101px) and (hover: hover) and (pointer: fine) {
+@media (min-width: 1200px) and (hover: hover) and (pointer: fine) {
   .grid:has(.planningCard:hover),
   .grid:not(:has(.card:hover)):has(.planningCard:focus-visible) {
-    grid-template-columns: minmax(0, .56fr) minmax(0, .44fr);
+    grid-template-columns: minmax(0, 2.06fr) minmax(0, 1.3fr);
+  }
+  .grid:has(.planningCard:hover) .learningCard,
+  .grid:not(:has(.card:hover)):has(.planningCard:focus-visible) .learningCard {
+    --plan-shift: 260px;
   }
   .grid:has(.learningCard:hover),
   .grid:not(:has(.card:hover)):has(.learningCard:focus-visible) {
-    grid-template-columns: minmax(0, .44fr) minmax(0, .56fr);
-  }
-}
-@media (min-width: 1280px) and (hover: hover) and (pointer: fine) {
-  .grid:has(.planningCard:hover),
-  .grid:not(:has(.card:hover)):has(.planningCard:focus-visible) {
-    grid-template-columns: minmax(0, .62fr) minmax(0, .38fr);
-  }
-  .grid:has(.learningCard:hover),
-  .grid:not(:has(.card:hover)):has(.learningCard:focus-visible) {
-    grid-template-columns: minmax(0, .38fr) minmax(0, .62fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2.6fr);
   }
 }
 @media (hover: none), (pointer: coarse) {
@@ -57,10 +51,10 @@
 .learningCard[data-reveal="visible"] { animation-delay: 80ms; }
 @keyframes tiles-enter { from { opacity: 0; translate: 0 24px; } to { opacity: 1; translate: 0 0; } }
 
-@media (min-width: 768px) and (max-width: 1100px) {
+@media (min-width: 768px) and (max-width: 1199px) {
   .copy { padding: 28px; }
   .copy h3 { font-size: 24px; }
-  .learningCard .copy { width: 100%; }
+  .planningCard .copy, .learningCard .copy { width: 100%; }
 }
 
 @media (max-width: 767px) {
@@ -71,7 +65,7 @@
   .copy { position: relative; padding: 24px; }
   .copy h3 { font-size: 24px; }
   .learningCard { min-height: 610px; padding-top: 456px; }
-  .learningCard .copy { width: 100%; }
+  .planningCard .copy, .learningCard .copy { width: 100%; }
 }
 
 @media (prefers-reduced-motion: reduce) {
