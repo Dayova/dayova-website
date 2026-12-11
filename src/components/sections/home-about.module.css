@@ -16,11 +16,6 @@
 .learningCard .copy { width:55%; padding:32px 0 30px 32px; }
 .learningCard .copy h3 { font-size:clamp(24px,2.1vw,30px); }
 .learningCard .copy p { color:var(--dayova-fixed-surface); line-height:1.8; }
-.link { --link-ink:var(--color-ink); display:inline-flex; align-items:center; justify-content:center; align-self:flex-start; gap:8px; min-height:44px; margin-top:18px; padding:7px 12px; border:1px solid color-mix(in srgb,var(--link-ink) 15%,transparent); border-radius:var(--dayova-radius-button); corner-shape:var(--dayova-corner-shape); background:transparent; color:color-mix(in srgb,var(--link-ink) 75%,transparent); font-size:12px; font-weight:500; line-height:1.4; text-decoration:none; transition:transform 200ms ease,background-color 200ms ease,border-color 200ms ease,color 200ms ease; }
-.link span { display:grid; place-items:center; flex-shrink:0; width:28px; height:28px; border-radius:50%; background:color-mix(in srgb,var(--link-ink) 6%,transparent); color:var(--link-ink); font-size:18px; line-height:1; }
-.link:hover { transform:translateY(-4px); border-color:color-mix(in srgb,var(--color-brand) 70%,transparent); background:color-mix(in srgb,var(--link-ink) 6%,transparent); color:var(--link-ink); }
-.link:focus-visible { outline:2px solid var(--link-ink); outline-offset:4px; }
-.learningCard .link { --link-ink:var(--dayova-fixed-surface); color:var(--dayova-fixed-surface); }
 .appPreview { position:absolute; right:24px; top:-22px; width:31%; max-width:250px; transform:rotate(7deg); filter:drop-shadow(0 16px 18px color-mix(in srgb, var(--dayova-fixed-text) 12.55%, transparent)); }
 .phone { display:block; width:100%; height:auto; }
 @media (min-width:768px) and (max-width:1050px) {
@@ -43,7 +38,6 @@
   .learningCard { min-height:0; margin-bottom:148px; }
   .learningCard .copy { width:100%; padding:26px 26px 18px; }
   .learningCard .copy h3 { width:auto; }
-  .link { font-size:11px; padding-inline:10px; gap:7px; }
   .appPreview { position:relative; right:auto; top:auto; width:58%; max-width:215px; margin:8px 26px -148px auto; transform:rotate(7deg); }
 }
 
@@ -59,7 +53,6 @@
   .section .card, .section .heading, .section .eyebrow { transform:none!important; }
 }
 
-@media (prefers-reduced-motion:reduce) { .link { transition:none; } .link:hover { transform:none; } }
 
 /* The phone intentionally protrudes below its card. Do not clip this section:
    iOS can apply horizontal clip bounds to the rotated artwork's vertical layer. */
