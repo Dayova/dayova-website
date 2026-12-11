@@ -18,19 +18,6 @@
   border-radius: 20px;
   background: color-mix(in srgb, var(--dayova-fixed-primary-strong) 72%, var(--dayova-site-navy));
 }
-.card::before, .card::after {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  top: 100px;
-  right: -80px;
-  width: 440px;
-  height: 440px;
-  border: 2px solid rgb(255 255 255 / 12%);
-  transform: rotate(45deg);
-  pointer-events: none;
-}
-.card::after { right: 100px; top: 180px; }
 .copy { position: relative; z-index: 1; min-width: 0; }
 .title {
   max-width: 660px;
@@ -46,17 +33,17 @@
 .section .download.download {
   min-height: 48px;
   padding: 0 20px;
-  border: 1px solid rgb(255 255 255 / 25%);
+  border: 0;
   border-radius: var(--dayova-radius-button);
   corner-shape: var(--dayova-corner-shape);
-  background: var(--dayova-interactive-gradient);
-  color: var(--dayova-fixed-surface);
+  background: var(--dayova-fixed-surface);
+  color: var(--dayova-site-ink);
   font-size: 15px;
   font-weight: 600;
   line-height: 1;
   box-shadow: none;
 }
-.section .download.download:hover { background: var(--dayova-interactive-gradient); box-shadow: none; }
+.section .download.download:hover { background: var(--dayova-site-accent-soft); box-shadow: none; }
 .download:focus-visible { outline: 3px solid white; outline-offset: 5px; }
 .note { margin: 0; font-size: 13px; line-height: 1.5; }
 .visual { position: relative; align-self: stretch; min-width: 0; }
@@ -82,6 +69,4 @@
   .actions { margin-top: 28px; }
   .visual { height: 280px; }
   .device { top: 0; right: 50%; width: 220px; height: 400px; transform: translateX(50%); }
-  .card::before { top: auto; bottom: -180px; right: -160px; }
-  .card::after { top: auto; bottom: -280px; right: -20px; }
 }
