@@ -1,58 +1,58 @@
-.section { min-height: 100svh; box-sizing: border-box; display: flex; align-items: center; position: relative; margin-top: 48px; padding: 24px 0 140px; color: var(--color-ink); }
-.container { max-width: 1280px; }
-.eyebrow { display: block; margin-bottom: 12px; font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--color-muted); }
-.heading { margin: 0 0 64px; font-size: clamp(30px, 3.3vw, 46px); font-weight: 600; line-height: 1.18; letter-spacing: -.045em; }
-.heading span { color: var(--color-muted); }
-.grid { display: grid; grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr); gap: 24px; }
-.card { --art-panel: var(--dayova-fixed-surface); --art-ink: var(--dayova-app-text); --art-muted: var(--dayova-app-secondary-text); --art-line: var(--dayova-app-border); position: relative; overflow: hidden; min-height: 250px; border-radius: 28px; background: var(--color-surface); border: 1px solid var(--color-line); }
-:global(.dark) .card { --art-panel: var(--dayova-app-surface); --art-ink: var(--dayova-app-text); --art-muted: var(--dayova-app-secondary-text); --art-line: var(--dayova-app-border); }
-.copy { width: 57%; padding: 28px 0 26px 28px; position: relative; z-index: 2; }
-.copy h3 { font-size: clamp(21px,1.8vw,25px); line-height: 1.2; font-weight: 600; letter-spacing: -.035em; margin: 0 0 14px; }
-.copy p { font-size: var(--type-section-description); max-width: 460px; margin: 0; line-height: 1.75; color: var(--color-muted); }
-.planningCard .copy { width:100%; height:100%; display:flex; flex-direction:column; padding:32px; }
-.planningCard .copy h3 { font-size:clamp(24px,2.1vw,30px); }
-.planningCard .copy p { line-height:1.8; max-width:400px; }
-.learningCard { overflow:visible; --path-surface:var(--dayova-app-system-subtle); background:var(--dayova-fixed-primary-accent); color:var(--dayova-fixed-surface); border-color:transparent; }
-.learningCard .copy { width:55%; padding:32px 0 30px 32px; }
-.learningCard .copy h3 { font-size:clamp(24px,2.1vw,30px); }
-.learningCard .copy p { color:var(--dayova-fixed-surface); line-height:1.8; }
-.appPreview { position:absolute; right:24px; top:-22px; width:31%; max-width:250px; transform:rotate(7deg); filter:drop-shadow(0 16px 18px color-mix(in srgb, var(--dayova-fixed-text) 12.55%, transparent)); }
-.phone { display:block; width:100%; height:auto; }
-@media (min-width:768px) and (max-width:1050px) {
-  .grid { grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr); gap:18px; }
-  .planningCard .copy { padding:24px; }
-  .learningCard .copy { width:58%; padding:24px 0 24px 24px; }
-  .appPreview { right:20px; width:32%; top:4px; }
-}
-@media (max-width:767px) {
-  /* Clear the protruding phone above the animation's header inset before the
-     entrance lands. Otherwise a fragment stays in the top corner throughout. */
-  .section { margin-top:4px; padding:24px 0 160px; }
-  .heading { margin-bottom:48px; font-size:28px; }
-  .grid { grid-template-columns:1fr; gap:16px; }
-  .card { min-height:0; }
-  .planningCard .copy { padding:26px; }
-  .planningCard .copy h3, .learningCard .copy h3 { font-size:25px; }
-  /* Keep the protruding phone inside the grid's measured height. The next
-     section must start below the artwork, including its rotation and shadow. */
-  .learningCard { min-height:0; margin-bottom:148px; }
-  .learningCard .copy { width:100%; padding:26px 26px 18px; }
-  .learningCard .copy h3 { width:auto; }
-  .appPreview { position:relative; right:auto; top:auto; width:58%; max-width:215px; margin:8px 26px -148px auto; transform:rotate(7deg); }
+.section {
+  --section-gutter: 40px;
+  padding: 120px var(--section-gutter) 0;
+  overflow: clip;
+  background: #fcf8e8;
+  color: var(--dayova-fixed-text);
 }
 
-.section [data-reveal-item][data-reveal="waiting"] { opacity:0; translate:0 32px; }
-.section [data-reveal-item][data-reveal="visible"] { animation:about-enter 1000ms cubic-bezier(.22,1,.36,1) backwards; }
-.section .learningCard[data-reveal="visible"] { animation-delay:100ms; }
-.learningCard[data-reveal="waiting"] .appPreview { opacity:0; translate:38px 28px; }
-.learningCard[data-reveal="visible"] .appPreview { animation:phone-enter 1100ms cubic-bezier(.22,1,.36,1) 280ms backwards; }
-@keyframes about-enter { from { opacity:0; translate:0 32px; } to { opacity:1; translate:0 0; } }
-@keyframes phone-enter { from { opacity:0; translate:38px 28px; } to { opacity:1; translate:0 0; } }
-@media (prefers-reduced-motion:reduce) {
-  .section [data-reveal-item], .section .eyebrow, .section .heading, .section .card, .section .appPreview { animation:none!important; opacity:1!important; translate:none!important; }
-  .section .card, .section .heading, .section .eyebrow { transform:none!important; }
+.container { width: 100%; max-width: 1920px; margin-inline: auto; }
+.intro { margin-bottom: 48px; }
+.eyebrow { display: block; margin-bottom: 12px; color: var(--dayova-fixed-secondary-text); font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+.heading { margin: 0; font-size: clamp(36px, 4vw, 64px); font-weight: 700; line-height: 1.08; letter-spacing: -.035em; }
+.heading span { color: rgb(26 26 26 / 50%); }
+.grid { display: grid; grid-template-columns: minmax(0, .386fr) minmax(0, .614fr); gap: 4px; }
+.card { position: relative; min-width: 0; height: 520px; overflow: hidden; border-radius: 8px; }
+.planningCard { background: #f5f0e2; }
+.learningCard { background: var(--dayova-fixed-primary-accent); }
+.copy { position: absolute; z-index: 1; bottom: 0; left: 0; padding: 40px; }
+.copy h3 { margin: 0; font-size: clamp(24px, 1.7vw, 32px); font-weight: 700; line-height: 1.2; letter-spacing: -.025em; }
+.copy h3 span { color: rgb(26 26 26 / 50%); }
+.planningCard .copy { width: 100%; }
+.learningCard .copy { width: 50%; }
+.form { flex-shrink: 0; background: var(--dayova-fixed-surface); border-radius: 24px; corner-shape: var(--dayova-corner-shape); }
+.scatteredForms { position: absolute; top: 48px; left: calc(50% - 150px); display: flex; gap: 8px; width: max-content; transform: translateX(-308px); }
+.scatteredForms .form { width: 300px; height: 204px; }
+.stackedForms { position: absolute; top: -268px; right: 40px; display: flex; flex-direction: column; gap: 8px; width: calc(50% - 36px); }
+.stackedForms .form { width: 100%; height: 344px; border-radius: 32px; }
+.fadedForm { opacity: .38; }
+
+.section [data-reveal-item][data-reveal="waiting"] { opacity: 0; translate: 0 24px; }
+.section [data-reveal-item][data-reveal="visible"] { animation: tiles-enter 800ms var(--dayova-ease) backwards; }
+.learningCard[data-reveal="visible"] { animation-delay: 80ms; }
+@keyframes tiles-enter { from { opacity: 0; translate: 0 24px; } to { opacity: 1; translate: 0 0; } }
+
+@media (min-width: 768px) and (max-width: 1100px) {
+  .copy { padding: 28px; }
+  .copy h3 { font-size: 24px; }
+  .learningCard .copy { width: 53%; }
+  .stackedForms { right: 24px; width: calc(47% - 20px); }
 }
 
+@media (max-width: 767px) {
+  .section { --section-gutter: 20px; padding-top: 80px; }
+  .intro { margin-bottom: 32px; }
+  .heading { font-size: clamp(28px, 7.5vw, 40px); }
+  .grid { grid-template-columns: minmax(0, 1fr); }
+  .card { height: 460px; }
+  .copy { padding: 24px; }
+  .copy h3 { font-size: 24px; }
+  .learningCard { height: 610px; }
+  .learningCard .copy { width: 100%; }
+  .stackedForms { top: -148px; right: 24px; width: calc(100% - 48px); height: 580px; overflow: hidden; mask-image: linear-gradient(black 95%, transparent); }
+  .stackedForms .form { height: 264px; }
+}
 
-/* The phone intentionally protrudes below its card. Do not clip this section:
-   iOS can apply horizontal clip bounds to the rotated artwork's vertical layer. */
+@media (prefers-reduced-motion: reduce) {
+  .section [data-reveal-item] { animation: none !important; opacity: 1 !important; translate: none !important; }
+}
