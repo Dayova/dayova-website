@@ -63,7 +63,7 @@ const faqItems = [
   {
     question: "Was kostet Dayova?",
     answer:
-      "Du kannst Dayova 14 Tage kostenlos und ohne Zahlungsdaten testen. Danach entscheidest du selbst, ob du ein Abo für einen Monat oder ein Jahr abschließen möchtest. Alle Preise findest du transparent auf unserer Preisseite.",
+      "Du kannst Dayova 30 Tage kostenlos und ohne Zahlungsdaten testen. Danach entscheidest du selbst, ob du ein Abo für einen Monat oder ein Jahr abschließen möchtest. Alle Preise findest du transparent auf unserer Preisseite.",
   },
   {
     question: "Wie erstelle ich meinen Lernplan?",

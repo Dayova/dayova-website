@@ -137,7 +137,7 @@ export function HomeDownloadShowcase({
           <div data-download-reveal className={styles.action}>
             <StoreDownloadLink variant="dark" className={styles.button}>Dayova herunterladen</StoreDownloadLink>
           </div>
-          <p data-download-reveal className={styles.note}>14 Tage testen. Ohne Zahlungsdaten.</p>
+          <p data-download-reveal className={styles.note}>30 Tage kostenlos testen. Ohne Zahlungsdaten.</p>
           {secondaryHref && secondaryLabel && <Link data-download-reveal href={secondaryHref} className={styles.secondary}>{secondaryLabel}</Link>}
         </div>
       </div>

@@ -29,7 +29,7 @@ export function HomeTimeCta() {
               Preise ansehen<span className={styles.chevron} aria-hidden="true" />
             </Link>
           </div>
-          <p className={styles.note}>14 Tage testen. Ohne Zahlungsdaten.</p>
+          <p className={styles.note}>30 Tage kostenlos testen. Ohne Zahlungsdaten.</p>
         </div>
 
         <div className={styles.visual} aria-hidden="true">

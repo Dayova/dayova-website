@@ -40,7 +40,7 @@ export function HomeFinalCta() {
           Weniger Lernchaos.<br /><span>Mehr Zeit für dich.</span>
         </h2>
         <StoreDownloadLink className={styles.download}>Dayova herunterladen</StoreDownloadLink>
-        <p className={styles.note}>14 Tage testen. Ohne Zahlungsdaten.</p>
+        <p className={styles.note}>30 Tage kostenlos testen. Ohne Zahlungsdaten.</p>
       </div>
     </section>
   );

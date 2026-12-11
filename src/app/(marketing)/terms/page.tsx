@@ -98,7 +98,7 @@ export default function TermsPage() {
             <section aria-labelledby="terms-trial">
               <h2 id="terms-trial">5. Kostenlose Testphase</h2>
               <p>
-                Die separat angebotene Testphase von 14 Tagen erfordert keine
+                Die separat angebotene Testphase von 30 Tagen erfordert keine
                 Zahlungsdaten, endet automatisch und wird nicht automatisch in
                 ein kostenpflichtiges Abo umgewandelt. Ein kostenpflichtiges
                 Abo beginnt erst nach einer eigenständigen Bestellung.

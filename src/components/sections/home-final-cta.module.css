@@ -3,30 +3,18 @@
   isolation: isolate;
   overflow: clip;
   padding: 120px 24px 140px;
-  background: var(--dayova-site-navy-deep);
-  color: var(--dayova-site-on-dark);
+  background: var(--dayova-site-surface);
+  color: var(--dayova-site-ink);
   text-align: center;
-}
-.section::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  top: -160px;
-  left: 50%;
-  width: min(820px, 140vw);
-  height: 660px;
-  transform: translateX(-50%);
-  background: radial-gradient(ellipse at center, rgb(0 160 230 / 8%), transparent 68%);
-  pointer-events: none;
 }
 .content { display: flex; flex-direction: column; align-items: center; max-width: 1080px; margin-inline: auto; }
 .logoFrame { width: 128px; margin-bottom: 56px; filter: drop-shadow(0 12px 32px rgb(0 160 230 / 15%)); }
 .logo { display: block; width: 100%; height: auto; }
 .title { margin: 0 0 56px; font-size: var(--dayova-site-section-title-size); font-weight: 600; line-height: 1.12; letter-spacing: -.035em; text-wrap: balance; }
-.section .download.download { min-height: 56px; padding: 16px 28px; background: var(--dayova-fixed-surface); color: var(--dayova-site-ink); font-size: 16px; box-shadow: none; }
-.section .download:hover { background: var(--dayova-fixed-light2); }
+.section .download.download { min-height: 56px; padding: 16px 28px; background: var(--dayova-interactive-gradient); color: var(--dayova-fixed-surface); font-size: 16px; box-shadow: none; }
+.section .download.download:hover { background: var(--dayova-interactive-gradient); box-shadow: none; }
 .download:focus-visible { outline: 3px solid var(--dayova-fixed-primary); outline-offset: 6px; }
-.note { margin: 24px 0 0; color: var(--dayova-site-muted-on-dark); font-size: 14px; line-height: 1.5; }
+.note { margin: 24px 0 0; color: var(--dayova-site-muted); font-size: 14px; line-height: 1.5; }
 
 @media (max-width: 699px) {
   .section { padding: 88px 24px 96px; }
