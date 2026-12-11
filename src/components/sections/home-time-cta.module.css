@@ -65,7 +65,7 @@
 }
 .section .primary { background: var(--dayova-interactive-gradient); color: var(--dayova-fixed-surface); }
 .section .primary:hover { background: var(--dayova-interactive-gradient); }
-.secondary { background: #214E70; color: var(--dayova-site-on-dark); }
+.secondary { background: #243E50; color: var(--dayova-site-on-dark); }
 .secondary:hover { background: rgb(255 255 255 / 12%); }
 .section .primary:focus-visible, .secondary:focus-visible { outline: 2px solid var(--dayova-fixed-surface); outline-offset: 4px; }
 .chevron { width: 7px; height: 7px; margin-inline: 3px; border-top: 1.5px solid currentColor; border-right: 1.5px solid currentColor; transform: rotate(45deg); opacity: .5; }
@@ -80,7 +80,7 @@
   height: 708px;
   border-radius: 100px;
   transform: rotate(-6deg);
-  background: color-mix(in srgb, var(--dayova-fixed-primary) 15%, transparent);
+  background: color-mix(in srgb, var(--dayova-fixed-primary) 7%, transparent);
 }
 .device {
   position: absolute;

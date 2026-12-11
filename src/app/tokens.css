@@ -1,17 +1,17 @@
 :root {
   /* Shared website palette, independent of the app's system theme. */
-  --dayova-site-paper: #F1F8FC;
+  --dayova-site-paper: var(--dayova-fixed-background);
   --dayova-site-surface: #FFFFFF;
-  --dayova-site-raised: #E3EFF6;
-  --dayova-site-accent-soft: #BCEBFC;
-  --dayova-site-ink: #102D46;
-  --dayova-site-muted: #49657B;
-  --dayova-site-heading-muted: #607C92;
-  --dayova-site-line: #C4D8E6;
-  --dayova-site-navy: #123B5B;
-  --dayova-site-navy-deep: #071E32;
-  --dayova-site-on-dark: #F5FAFE;
-  --dayova-site-muted-on-dark: #B5CCDE;
+  --dayova-site-raised: #E8EDF0;
+  --dayova-site-accent-soft: #DDEFF6;
+  --dayova-site-ink: #172C3C;
+  --dayova-site-muted: #536572;
+  --dayova-site-heading-muted: #687D8C;
+  --dayova-site-line: #D6E0E6;
+  --dayova-site-navy: #142B3D;
+  --dayova-site-navy-deep: #0D1C28;
+  --dayova-site-on-dark: #F7FAFC;
+  --dayova-site-muted-on-dark: #BACAD5;
   --dayova-site-primary: var(--dayova-fixed-primary);
 
   color-scheme: light;

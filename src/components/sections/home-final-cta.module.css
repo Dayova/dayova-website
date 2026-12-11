@@ -16,7 +16,7 @@
   width: min(820px, 140vw);
   height: 660px;
   transform: translateX(-50%);
-  background: radial-gradient(ellipse at center, rgb(0 160 230 / 14%), transparent 68%);
+  background: radial-gradient(ellipse at center, rgb(0 160 230 / 8%), transparent 68%);
   pointer-events: none;
 }
 .content { display: flex; flex-direction: column; align-items: center; max-width: 1080px; margin-inline: auto; }
