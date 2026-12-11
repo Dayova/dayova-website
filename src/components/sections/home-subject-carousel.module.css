@@ -7,7 +7,7 @@
 .window { height: 100%; padding-block: 8px; overflow: clip; }
 .track { display: flex; width: max-content; margin-left: calc(50% - 314px); animation: subjects-travel 308s linear infinite; animation-play-state: paused; }
 .group { display: flex; gap: var(--tile-gap); padding-right: var(--tile-gap); }
-.carousel[data-active="true"] .track { animation-play-state: running; }
+.carousel[data-active="true"] .track { animation-play-state: var(--comparison-motion, paused); }
 .tile {
   position: relative;
   display: grid;

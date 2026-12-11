@@ -14,7 +14,7 @@
   animation: plans-travel 48s linear infinite;
   animation-play-state: paused;
 }
-.carousel[data-active="true"] .track { animation-play-state: running; }
+.carousel[data-active="true"] .track { animation-play-state: var(--comparison-motion, paused); }
 .group { display: flex; flex-direction: column; gap: var(--plan-gap); padding-bottom: var(--plan-gap); }
 .plan {
   position: relative;
@@ -40,7 +40,7 @@
   color: #303034;
 }
 .subject { margin-bottom: 6px; color: #A7A7B3; font-size: 14px; line-height: 1.3; }
-.title { max-width: 100%; font-size: clamp(16px, 1.4vw, 20px); font-weight: 700; line-height: 1.2; letter-spacing: -.015em; }
+.title { overflow-wrap: anywhere; max-width: 100%; font-size: clamp(16px, 1.4vw, 20px); font-weight: 700; line-height: 1.2; letter-spacing: -.015em; }
 .status { position: absolute; inset: auto 20px 20px; display: flex; align-items: center; gap: 12px; }
 .play { display: grid; place-items: center; width: 44px; height: 44px; flex-shrink: 0; border-radius: 50%; background: #FFFFFF; color: #202023; }
 .play svg { width: 15px; height: 18px; margin-left: 3px; }
