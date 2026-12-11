@@ -76,10 +76,7 @@ export function HomeSubjectCarousel() {
             <div className={styles.group} key={copy}>
               {subjects.map(({ name, icon, tone }) => (
                 <div className={styles.tile} key={name} data-subject={name} data-tone={tone}>
-                  <span className={styles.iconWell}>
-                    <DayovaIcon icon={icon} size={80} strokeWidth={2.2} />
-                  </span>
-                  <span className={styles.label}>{name}</span>
+                  <DayovaIcon icon={icon} size={112} strokeWidth={2.2} />
                 </div>
               ))}
             </div>
