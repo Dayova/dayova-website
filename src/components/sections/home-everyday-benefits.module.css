@@ -74,6 +74,7 @@
 .panel {
   position: relative;
   container-type: size;
+  container-name: benefit-panel;
   height: var(--panel-height, clamp(260px, min(33.8vw, 55svh), 480px));
   flex-shrink: 0;
   overflow: hidden;

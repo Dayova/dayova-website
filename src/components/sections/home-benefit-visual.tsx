@@ -3,32 +3,44 @@ import styles from "./home-benefit-visual.module.css";
 
 type BenefitVisual = "steps" | "days" | "today" | "exam";
 
-const screens = {
-  steps: { source: "lernweg", label: "Dayova Lernweg mit kleinen Lernschritten und einer Beispielaufgabe" },
-  days: { source: "lerntage", label: "Dayova verteilt den Lernstoff auf einzelne Lerntage" },
-  today: { source: "heute", label: "Dayova Heute Ansicht mit vorbereitetem Wissenscheck" },
-  exam: { source: "lernweg-detail", label: "Dayova Lernplan mit Prüfungstermin und geöffnetem Wissenscheck" },
+const labels = {
+  steps: "Dayova Lernweg und passende Aufgaben in einer gemeinsamen App Ansicht",
+  days: "Dayova verteilt den Lernstoff auf einzelne Lerntage",
+  today: "Dayova Heute Ansicht mit vergrößertem Wissenscheck",
+  exam: "Dayova Lerntage mit hervorgehobenem Prüfungstermin",
 } as const;
 
-function AppScreen({ source, className = "" }: { source: string; className?: string }) {
-  return (
-    <div className={`${styles.phone} ${className}`}>
-      <Image src={`/images/app-current/webscreens/${source}.webp`} alt=""
-        width={1206} height={2622} sizes="(max-width: 699px) 260px, 310px" />
-    </div>
-  );
+function ScreenImage({ source }: { source: string }) {
+  return <Image src={`/images/app-current/webscreens/${source}.webp`} alt=""
+    width={1206} height={2622} sizes="(max-width: 699px) 320px, 400px" />;
+}
+
+function Phone({ source, className = "" }: { source: string; className?: string }) {
+  return <div className={`${styles.phone} ${className}`}><ScreenImage source={source} /></div>;
 }
 
 export function HomeBenefitVisual({ variant }: { variant: BenefitVisual }) {
-  const screen = screens[variant];
   return (
-    <div className={`${styles.visual} ${styles[variant]}`} role="img" aria-label={screen.label}>
-      <AppScreen source={screen.source} className={styles.primary} />
-      {variant === "steps" && <AppScreen source="aufgabe" className={styles.secondary} />}
-      {variant === "exam" && <div className={styles.detail}>
-          <Image src="/images/app-current/webscreens/lernweg-detail.webp" alt=""
-            width={1206} height={2622} sizes="(max-width: 699px) 240px, 370px" />
-        </div>}
+    <div className={`${styles.visual} ${styles[variant]}`} data-benefit-visual={variant}
+      role="img" aria-label={labels[variant]}>
+      <div className={styles.canvas}>
+        {variant === "steps" && <>
+          <div className={styles.workspace}>
+            <div className={styles.pathPane}><ScreenImage source="lernweg" /></div>
+            <div className={styles.taskPane}><ScreenImage source="aufgabe" /></div>
+          </div>
+          <Phone source="lernweg" className={styles.mobilePath} />
+        </>}
+        {variant === "days" && <Phone source="lerntage" />}
+        {variant === "today" && <>
+          <Phone source="heute" />
+          <div className={`${styles.focus} ${styles.todayFocus}`}><ScreenImage source="heute" /></div>
+        </>}
+        {variant === "exam" && <>
+          <Phone source="lerntage" />
+          <div className={`${styles.focus} ${styles.examFocus}`}><ScreenImage source="lernweg-detail" /></div>
+        </>}
+      </div>
     </div>
   );
 }

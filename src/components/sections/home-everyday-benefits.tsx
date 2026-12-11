@@ -78,7 +78,7 @@ export function HomeEverydayBenefits() {
       const availableHeight = window.innerHeight - carouselTop - bottomSpace - captionAndControls;
 
       if (desktop.matches) {
-        const panelHeight = Math.max(minimumHeight, Math.min(480, window.innerWidth * (480 / 1420), availableHeight));
+        const panelHeight = Math.max(minimumHeight, Math.min(480, window.innerWidth * (480 / 1420)));
         frame.style.setProperty("--panel-height", `${panelHeight}px`);
       } else {
         const maximumHeight = window.innerWidth < 700 ? 400 : 480;
@@ -89,7 +89,11 @@ export function HomeEverydayBenefits() {
 
       const distance = Math.max(0, rail.scrollWidth - rail.clientWidth);
       const enabled = !reducedMotion.matches && distance > 0 && availableHeight >= minimumHeight;
-      const top = carouselTop - rail.offsetTop;
+      // Keep the full composition height and let the frame sit higher on short
+      // desktops so the captions and carousel controls remain in view.
+      const top = desktop.matches
+        ? Math.min(carouselTop - rail.offsetTop, window.innerHeight - bottomSpace - frame.offsetHeight)
+        : carouselTop - rail.offsetTop;
       const section = stage.closest("section");
       const stack = section?.parentElement;
       // The overlay pins the whole section after the carousel finishes. Measure
