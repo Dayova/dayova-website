@@ -5,8 +5,8 @@ import {
   Atom02Icon, BookOpen01Icon, BulbIcon, Calculator01Icon, Chemistry01Icon,
   CodeIcon, CreditCardIcon, Dna01Icon, EarthIcon, FootballIcon, GlobeIcon,
   GreekHelmetIcon, LanguageCircleIcon, MapsCircle01Icon, Mic01Icon,
-  MusicNote01Icon, PaintBoardIcon, PaintBrush01Icon, PauseIcon, PencilIcon,
-  Plant04Icon, PlayIcon, SparklesIcon, SquareRootSquareIcon, Telescope01Icon,
+  MusicNote01Icon, PaintBoardIcon, PaintBrush01Icon, PencilIcon,
+  Plant04Icon, SparklesIcon, SquareRootSquareIcon, Telescope01Icon,
   TimeManagementCircleIcon,
 } from "@hugeicons/core-free-icons";
 import { DayovaIcon } from "@/components/ui/huge-icon";
@@ -43,7 +43,6 @@ const subjects = [
 export function HomeSubjectCarousel() {
   const ref = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(false);
-  const [paused, setPaused] = useState(false);
 
   useEffect(() => {
     const element = ref.current;
@@ -54,7 +53,7 @@ export function HomeSubjectCarousel() {
   }, []);
 
   return (
-    <div ref={ref} className={styles.carousel} data-active={active} data-paused={paused}>
+    <div ref={ref} className={styles.carousel} data-active={active}>
       <div className={styles.window} role="img" aria-label="Fachkacheln aus Dayova, von Mathematik und Sprachen bis Naturwissenschaften und Kunst">
         <div className={styles.track} aria-hidden="true">
           {[0, 1].map((copy) => (
@@ -70,11 +69,6 @@ export function HomeSubjectCarousel() {
           ))}
         </div>
       </div>
-      <button className={styles.pause} type="button" aria-pressed={paused}
-        aria-label={paused ? "Fachkacheln weiterlaufen lassen" : "Fachkacheln pausieren"}
-        onClick={() => setPaused(!paused)}>
-        <DayovaIcon icon={paused ? PlayIcon : PauseIcon} size={18} />
-      </button>
     </div>
   );
 }

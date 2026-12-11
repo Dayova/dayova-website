@@ -5,16 +5,16 @@
   height: 204px;
 }
 .window { height: 100%; overflow: clip; }
-.track { display: flex; width: max-content; margin-left: calc(50% - 458px); animation: subjects-travel 260s linear infinite; animation-play-state: paused; }
+.track { display: flex; width: max-content; margin-left: calc(50% - 314px); animation: subjects-travel 180s linear infinite; animation-play-state: paused; }
 .group { display: flex; gap: var(--tile-gap); padding-right: var(--tile-gap); }
-.carousel[data-active="true"][data-paused="false"] .track { animation-play-state: running; }
+.carousel[data-active="true"] .track { animation-play-state: running; }
 .tile {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 12px;
-  width: 300px;
+  width: 204px;
   height: 204px;
   flex-shrink: 0;
   border: 1px solid color-mix(in srgb, var(--subject-color) 20%, var(--dayova-fixed-border));
@@ -25,8 +25,5 @@
 }
 .tile svg { width: 80px; height: 80px; }
 .tile span { max-width: 94%; font-size: 13px; font-weight: 500; line-height: 1.2; text-align: center; }
-.pause { position: absolute; top: 12px; right: 12px; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid var(--dayova-site-line); border-radius: var(--dayova-radius-button); corner-shape: var(--dayova-corner-shape); background: var(--dayova-fixed-surface); color: var(--dayova-site-ink); cursor: pointer; }
-.pause:hover { background: var(--dayova-site-accent-soft); }
-.pause:focus-visible { outline: 2px solid var(--dayova-fixed-primary-strong); outline-offset: 3px; }
 @keyframes subjects-travel { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-@media (prefers-reduced-motion: reduce) { .track { animation: none; } .pause { display: none; } }
+@media (prefers-reduced-motion: reduce) { .track { animation: none; } }
