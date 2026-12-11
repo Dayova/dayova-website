@@ -1,23 +1,39 @@
 .section {
-  padding: 80px 40px 96px;
-  background: var(--dayova-site-surface);
-  color: var(--dayova-site-ink);
+  padding: 80px 40px 0;
+  background: var(--dayova-site-navy-deep);
+  color: var(--dayova-site-on-dark);
 }
-
 .card {
+  position: relative;
+  isolation: isolate;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 280px;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
   align-items: center;
-  gap: 64px;
-  max-width: 1920px;
+  gap: 48px;
+  max-width: 1344px;
+  min-height: 440px;
   margin-inline: auto;
   padding: 64px;
-  border-radius: 8px;
-  background: var(--dayova-site-accent-soft);
+  overflow: clip;
+  border-radius: 20px;
+  background: color-mix(in srgb, var(--dayova-fixed-primary-strong) 72%, var(--dayova-site-navy));
 }
-.copy { min-width: 0; }
+.card::before, .card::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 100px;
+  right: -80px;
+  width: 440px;
+  height: 440px;
+  border: 2px solid rgb(255 255 255 / 12%);
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+.card::after { right: 100px; top: 180px; }
+.copy { position: relative; z-index: 1; min-width: 0; }
 .title {
-  max-width: 740px;
+  max-width: 660px;
   margin: 0;
   font-size: var(--dayova-site-section-title-size);
   font-weight: 700;
@@ -25,17 +41,12 @@
   letter-spacing: -.03em;
   text-wrap: balance;
 }
-.description {
-  margin: 24px 0 0;
-  color: var(--dayova-site-muted);
-  font-size: 17px;
-  line-height: 1.4;
-}
-.actions { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.description { max-width: 500px; margin: 0 0 24px; font-size: 15px; line-height: 1.5; }
+.actions { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; margin-top: 32px; }
 .section .download.download {
   min-height: 48px;
   padding: 0 20px;
-  border: 0;
+  border: 1px solid rgb(255 255 255 / 25%);
   border-radius: var(--dayova-radius-button);
   corner-shape: var(--dayova-corner-shape);
   background: var(--dayova-interactive-gradient);
@@ -46,19 +57,31 @@
   box-shadow: none;
 }
 .section .download.download:hover { background: var(--dayova-interactive-gradient); box-shadow: none; }
-.download:focus-visible { outline: 3px solid var(--dayova-fixed-primary-strong); outline-offset: 5px; }
-.note { max-width: 260px; margin: 0; color: var(--dayova-site-muted); font-size: 13px; line-height: 1.5; text-align: center; text-wrap: balance; }
-
-@media (max-width: 1099px) {
-  .section { padding: 64px 32px 80px; }
-  .card { grid-template-columns: minmax(0, 1fr); gap: 32px; padding: 48px; }
-  .actions { align-items: flex-start; }
-  .note { max-width: none; text-align: left; }
+.download:focus-visible { outline: 3px solid white; outline-offset: 5px; }
+.note { margin: 0; font-size: 13px; line-height: 1.5; }
+.visual { position: relative; align-self: stretch; min-width: 0; }
+.device {
+  position: absolute;
+  top: 8px;
+  right: 0;
+  width: min(100%, 300px);
+  height: 480px;
+  border: 6px solid rgb(255 255 255 / 65%);
+  border-radius: 44px;
+  background: white;
 }
-
+@media (max-width: 1099px) {
+  .section { padding: 64px 32px 0; }
+  .card { padding: 48px 40px; gap: 32px; }
+  .device { top: 24px; border-radius: 36px; }
+}
 @media (max-width: 699px) {
-  .section { padding: 56px 24px 64px; }
-  .card { padding: 32px 24px; }
-  .description { margin-top: 20px; font-size: 16px; }
-  .note { max-width: 260px; }
+  .section { padding: 48px 24px 0; }
+  .card { grid-template-columns: minmax(0, 1fr); gap: 40px; padding: 32px 24px 0; border-radius: 16px; }
+  .description { margin-bottom: 20px; font-size: 14px; }
+  .actions { margin-top: 28px; }
+  .visual { height: 280px; }
+  .device { top: 0; right: 50%; width: 220px; height: 400px; transform: translateX(50%); }
+  .card::before { top: auto; bottom: -180px; right: -160px; }
+  .card::after { top: auto; bottom: -280px; right: -20px; }
 }
