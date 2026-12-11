@@ -46,8 +46,8 @@
   border: 0;
   border-radius: var(--dayova-radius-button);
   corner-shape: var(--dayova-corner-shape);
-  background: var(--dayova-site-primary);
-  color: var(--dayova-site-ink);
+  background: var(--dayova-interactive-gradient);
+  color: var(--dayova-fixed-surface);
   font-size: 15px;
   font-weight: 600;
   line-height: 1;

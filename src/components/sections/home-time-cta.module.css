@@ -63,8 +63,8 @@
   line-height: 1;
   text-decoration: none;
 }
-.section .primary { background: var(--dayova-fixed-primary); color: var(--dayova-site-ink); }
-.section .primary:hover { background: var(--dayova-fixed-primary-accent); }
+.section .primary { background: var(--dayova-interactive-gradient); color: var(--dayova-fixed-surface); }
+.section .primary:hover { background: var(--dayova-interactive-gradient); }
 .secondary { background: #214E70; color: var(--dayova-site-on-dark); }
 .secondary:hover { background: rgb(255 255 255 / 12%); }
 .section .primary:focus-visible, .secondary:focus-visible { outline: 2px solid var(--dayova-fixed-surface); outline-offset: 4px; }

@@ -74,14 +74,14 @@
   font-size: 13px;
   white-space: nowrap;
   box-shadow: none;
-  background: var(--dayova-site-primary);
-  color: var(--dayova-site-ink);
+  background: var(--dayova-interactive-gradient);
+  color: var(--dayova-fixed-surface);
 }
-.download.download:hover { background: var(--dayova-fixed-primary-accent); }
-.header :global(.button-primary) { background: var(--dayova-site-primary); color: var(--dayova-site-ink); box-shadow: none; }
-.header :global(.button-primary:hover) { background: var(--dayova-fixed-primary-accent); }
+.download.download:hover { background: var(--dayova-interactive-gradient); }
+.header :global(.button-primary) { background: var(--dayova-interactive-gradient); color: var(--dayova-fixed-surface); box-shadow: none; }
+.header :global(.button-primary:hover) { background: var(--dayova-interactive-gradient); }
 .mobileNavigation { display: none; }
-.mobileNavigation button[aria-expanded="true"], .mobileNavigation button:hover { color: var(--dayova-site-ink); }
+.mobileNavigation button[aria-expanded="true"], .mobileNavigation button:hover { background: var(--dayova-interactive-gradient); color: var(--dayova-fixed-surface); }
 
 @media (max-width: 1023px) {
   .bar { --control-radius: 24px; --control-gap: 12px; display: flex; justify-content: space-between; padding-left: 24px; min-height: 74px; }

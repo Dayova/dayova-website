@@ -108,8 +108,8 @@ body:has(.dayova-marketing) {
   color: var(--dayova-site-ink);
 }
 .dayova-marketing .button-primary,
+body:has(.dayova-marketing) .analytics-consent .button-primary { color: var(--dayova-fixed-surface); }
 .dayova-marketing .button-secondary,
-body:has(.dayova-marketing) .analytics-consent .button-primary,
 body:has(.dayova-marketing) .analytics-consent .button-secondary { color: var(--dayova-site-ink); }
 
 .marketing-page-hero {
@@ -4892,7 +4892,7 @@ img {
 .button-primary {
   min-height: 48px;
   padding-inline: var(--space-6);
-  background: var(--dayova-brand-gradient);
+  background: var(--dayova-interactive-gradient);
   color: white;
   box-shadow: 0 10px 24px color-mix(in srgb, var(--dayova-app-primary) 20%, transparent);
 }
@@ -4929,7 +4929,7 @@ img {
 }
 
 .button-primary:hover {
-  background: var(--dayova-brand-gradient-hover);
+  background: var(--dayova-interactive-gradient);
   box-shadow: 0 12px 28px color-mix(in srgb, var(--dayova-app-primary) 26%, transparent);
 }
 

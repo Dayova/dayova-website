@@ -23,7 +23,7 @@
 .logoFrame { width: 128px; margin-bottom: 56px; filter: drop-shadow(0 12px 32px rgb(0 160 230 / 15%)); }
 .logo { display: block; width: 100%; height: auto; }
 .title { margin: 0 0 56px; font-size: clamp(40px, 5vw, 72px); font-weight: 600; line-height: 1.12; letter-spacing: -.035em; text-wrap: balance; }
-.section .download { min-height: 56px; padding: 16px 28px; background: var(--dayova-fixed-surface); color: var(--dayova-site-ink); font-size: 16px; box-shadow: none; }
+.section .download.download { min-height: 56px; padding: 16px 28px; background: var(--dayova-fixed-surface); color: var(--dayova-site-ink); font-size: 16px; box-shadow: none; }
 .section .download:hover { background: var(--dayova-fixed-light2); }
 .download:focus-visible { outline: 3px solid var(--dayova-fixed-primary); outline-offset: 6px; }
 .note { margin: 24px 0 0; color: var(--dayova-site-muted-on-dark); font-size: 14px; line-height: 1.5; }
