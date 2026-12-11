@@ -1,17 +1,12 @@
 .carousel {
-  --tile-size: clamp(112px, 10.4vw, 160px);
-  --tile-gap: 16px;
+  --tile-gap: 8px;
   position: absolute;
-  inset: 0 0 auto;
-  height: 300px;
+  inset: 48px 0 auto;
+  height: 204px;
 }
-.window { height: 100%; overflow: clip; mask-image: linear-gradient(transparent, black 24px, black calc(100% - 44px), transparent); }
-.columns { display: flex; justify-content: center; gap: var(--tile-gap); width: max-content; min-width: 100%; position: relative; left: 50%; transform: translateX(-50%); }
-.column { width: var(--tile-size); flex-shrink: 0; }
-.track { display: flex; flex-direction: column; animation: subjects-travel 46s linear infinite; animation-delay: -4s; animation-play-state: paused; }
-.group { display: flex; flex-direction: column; gap: var(--tile-gap); padding-bottom: var(--tile-gap); }
-.column:nth-child(2) .track { animation-duration: 52s; animation-direction: reverse; animation-delay: -14s; }
-.column:nth-child(3) .track { animation-duration: 48s; animation-delay: -25s; }
+.window { height: 100%; overflow: clip; }
+.track { display: flex; width: max-content; margin-left: calc(50% - 458px); animation: subjects-travel 260s linear infinite; animation-play-state: paused; }
+.group { display: flex; gap: var(--tile-gap); padding-right: var(--tile-gap); }
 .carousel[data-active="true"][data-paused="false"] .track { animation-play-state: running; }
 .tile {
   display: flex;
@@ -19,21 +14,19 @@
   align-items: center;
   justify-content: center;
   gap: 12px;
-  width: var(--tile-size);
-  height: var(--tile-size);
+  width: 300px;
+  height: 204px;
   flex-shrink: 0;
   border: 1px solid color-mix(in srgb, var(--subject-color) 20%, var(--dayova-fixed-border));
-  border-radius: 32px;
+  border-radius: 44px;
   corner-shape: var(--dayova-corner-shape);
   background: linear-gradient(145deg, white, color-mix(in srgb, var(--subject-color) 8%, white));
   color: color-mix(in srgb, var(--subject-color) 82%, var(--dayova-site-ink));
 }
-.tile svg { width: 44%; height: 44%; }
-.tile span { max-width: 94%; font-size: 11px; font-weight: 500; line-height: 1.2; text-align: center; }
+.tile svg { width: 80px; height: 80px; }
+.tile span { max-width: 94%; font-size: 13px; font-weight: 500; line-height: 1.2; text-align: center; }
 .pause { position: absolute; top: 12px; right: 12px; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid var(--dayova-site-line); border-radius: var(--dayova-radius-button); corner-shape: var(--dayova-corner-shape); background: var(--dayova-fixed-surface); color: var(--dayova-site-ink); cursor: pointer; }
 .pause:hover { background: var(--dayova-site-accent-soft); }
 .pause:focus-visible { outline: 2px solid var(--dayova-fixed-primary-strong); outline-offset: 3px; }
-@keyframes subjects-travel { from { transform: translateY(0); } to { transform: translateY(-50%); } }
-@media (min-width: 768px) and (max-width: 1100px) { .carousel { height: 270px; } }
-@media (max-width: 767px) { .carousel { --tile-size: 124px; --tile-gap: 14px; height: 270px; } }
-@media (prefers-reduced-motion: reduce) { .track { animation: none; transform: translateY(-46px); } .pause { display: none; } }
+@keyframes subjects-travel { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .track { animation: none; } .pause { display: none; } }

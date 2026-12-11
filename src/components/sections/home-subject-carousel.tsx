@@ -39,7 +39,6 @@ const subjects = [
   { name: "Geografie", icon: GlobeIcon, color: "praxis" },
   { name: "Eigene Fächer", icon: SparklesIcon, color: "secondary" },
 ];
-const columns = [0, 1, 2].map((column) => subjects.filter((_, index) => index % 3 === column));
 
 export function HomeSubjectCarousel() {
   const ref = useRef<HTMLDivElement>(null);
@@ -57,22 +56,16 @@ export function HomeSubjectCarousel() {
   return (
     <div ref={ref} className={styles.carousel} data-active={active} data-paused={paused}>
       <div className={styles.window} role="img" aria-label="Fachkacheln aus Dayova, von Mathematik und Sprachen bis Naturwissenschaften und Kunst">
-        <div className={styles.columns} aria-hidden="true">
-          {columns.map((column, index) => (
-            <div className={styles.column} key={index}>
-              <div className={styles.track}>
-                {[0, 1].map((copy) => (
-                  <div className={styles.group} key={copy}>
-                    {column.map(({ name, icon, color }) => (
-                      <div className={styles.tile} key={name} data-subject={name}
-                        style={{ "--subject-color": `var(--dayova-fixed-${color})` } as CSSProperties}>
-                        <DayovaIcon icon={icon} size={64} strokeWidth={1.8} />
-                        <span>{name}</span>
-                      </div>
-                    ))}
-                  </div>
-                ))}
-              </div>
+        <div className={styles.track} aria-hidden="true">
+          {[0, 1].map((copy) => (
+            <div className={styles.group} key={copy}>
+              {subjects.map(({ name, icon, color }) => (
+                <div className={styles.tile} key={name} data-subject={name}
+                  style={{ "--subject-color": `var(--dayova-fixed-${color})` } as CSSProperties}>
+                  <DayovaIcon icon={icon} size={80} strokeWidth={1.8} />
+                  <span>{name}</span>
+                </div>
+              ))}
             </div>
           ))}
         </div>
