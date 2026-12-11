@@ -1,0 +1,36 @@
+.section {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  padding: 120px 24px 140px;
+  background: #050506;
+  color: var(--dayova-fixed-surface);
+  text-align: center;
+}
+.section::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: -160px;
+  left: 50%;
+  width: min(820px, 140vw);
+  height: 660px;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse at center, rgb(0 160 230 / 14%), transparent 68%);
+  pointer-events: none;
+}
+.content { display: flex; flex-direction: column; align-items: center; max-width: 1080px; margin-inline: auto; }
+.logoFrame { width: 128px; margin-bottom: 56px; filter: drop-shadow(0 12px 32px rgb(0 160 230 / 15%)); }
+.logo { display: block; width: 100%; height: auto; }
+.title { margin: 0 0 56px; font-size: clamp(40px, 5vw, 72px); font-weight: 600; line-height: 1.12; letter-spacing: -.035em; text-wrap: balance; }
+.section .download { min-height: 56px; padding: 16px 28px; background: var(--dayova-fixed-surface); color: var(--dayova-fixed-text); font-size: 16px; box-shadow: none; }
+.section .download:hover { background: var(--dayova-fixed-light2); }
+.download:focus-visible { outline: 3px solid var(--dayova-fixed-primary); outline-offset: 6px; }
+.note { margin: 24px 0 0; color: rgb(255 255 255 / 50%); font-size: 14px; line-height: 1.5; }
+
+@media (max-width: 699px) {
+  .section { padding: 88px 24px 96px; }
+  .logoFrame { width: 112px; margin-bottom: 40px; }
+  .title { margin-bottom: 40px; font-size: clamp(32px, 8.5vw, 48px); }
+  .note { max-width: 240px; font-size: 13px; }
+}

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 
+import { HomeFinalCta } from "@/components/sections/home-final-cta";
 import { HomeFaq } from "@/components/sections/home-faq";
 import { HomeEverydayBenefits } from "@/components/sections/home-everyday-benefits";
 import { JsonLd } from "@/components/seo/json-ld";
@@ -80,6 +81,7 @@ export default function Home() {
       <HomeEverydayBenefits />
       <HomeDownloadSection />
       <HomeFaq />
+      <HomeFinalCta />
     </>
   );
 }
