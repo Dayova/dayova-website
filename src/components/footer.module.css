@@ -1,18 +1,13 @@
 .footer {
-  --footer-ink: #253d4c;
-  --footer-muted: #526b7a;
-  --footer-wordmark: #183d51;
-  --footer-glow: #c7e8f6;
+  --footer-ink: var(--dayova-site-on-dark);
+  --footer-muted: var(--dayova-site-muted-on-dark);
+  --footer-wordmark: #D8EEF9;
+  --footer-glow: var(--dayova-site-navy);
   overflow: clip;
   color: var(--footer-ink);
-  background: radial-gradient(ellipse 80% 90% at 50% 110%, var(--footer-glow), transparent 100%), var(--dayova-page);
+  background: radial-gradient(ellipse 80% 90% at 50% 110%, var(--footer-glow), transparent 100%), var(--dayova-site-navy-deep);
 }
-:global(.dark) .footer {
-  --footer-ink: #dce6ec;
-  --footer-muted: #8c9aa6;
-  --footer-wordmark: #e8f4fa;
-  --footer-glow: #123040;
-}
+
 .container { width: min(calc(100% - 96px), 1472px); margin-inline: auto; padding-top: 64px; }
 .navigation { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px 36px; }
 .navigation a, .navigation button { display: inline-flex; align-items: center; min-height: 44px; font-size: 13px; text-decoration: none; transition: color 180ms ease; }

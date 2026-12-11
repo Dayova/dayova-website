@@ -1,10 +1,10 @@
 .section {
-  --benefits-ink: #1d0613;
-  --benefits-muted: rgb(29 6 19 / 50%);
+  --benefits-ink: var(--dayova-site-ink);
+  --benefits-muted: var(--dayova-site-heading-muted);
   --section-gutter: 40px;
   padding: 140px var(--section-gutter) 40px;
   overflow: clip;
-  background: #fcf8e8;
+  background: var(--dayova-site-paper);
   color: var(--benefits-ink);
 }
 
@@ -34,7 +34,7 @@
 .lead p {
   max-width: 414px;
   margin: 0;
-  color: rgb(29 6 19 / 60%);
+  color: var(--dayova-site-muted);
   font-size: 16px;
   line-height: 1.4;
   letter-spacing: -.01em;
@@ -46,8 +46,8 @@
   border: 0;
   border-radius: var(--dayova-radius-button);
   corner-shape: var(--dayova-corner-shape);
-  background: var(--color-brand);
-  color: #1d0613;
+  background: var(--dayova-site-primary);
+  color: var(--dayova-site-ink);
   font-size: 15px;
   font-weight: 600;
   line-height: 1;
@@ -76,7 +76,7 @@
   flex-shrink: 0;
   overflow: hidden;
   border-radius: 8px;
-  background: rgb(29 6 19 / 3%);
+  background: var(--dayova-site-raised);
 }
 .card:first-child .panel { background: #fff; }
 
@@ -92,7 +92,7 @@
 .copy p {
   max-width: 400px;
   margin: 0;
-  color: rgb(29 6 19 / 60%);
+  color: var(--dayova-site-muted);
   font-size: 16px;
   line-height: 1.4;
   letter-spacing: -.01em;
@@ -106,7 +106,7 @@
   margin-inline: auto;
   padding: 12px 24px;
   border-radius: 99px;
-  background: rgb(29 6 19 / 5%);
+  background: var(--dayova-site-raised);
 }
 .slider {
   width: 114px;
@@ -117,8 +117,8 @@
   background: transparent;
   cursor: pointer;
 }
-.slider::-webkit-slider-runnable-track { height: 4px; border-radius: 99px; background: rgb(29 6 19 / 10%); }
-.slider::-moz-range-track { height: 4px; border-radius: 99px; background: rgb(29 6 19 / 10%); }
+.slider::-webkit-slider-runnable-track { height: 4px; border-radius: 99px; background: var(--dayova-site-line); }
+.slider::-moz-range-track { height: 4px; border-radius: 99px; background: var(--dayova-site-line); }
 .slider::-webkit-slider-thumb { width: 29px; height: 4px; margin-top: 0; border: 0; border-radius: 99px; appearance: none; background: var(--benefits-ink); }
 .slider::-moz-range-thumb { width: 29px; height: 4px; border: 0; border-radius: 99px; background: var(--benefits-ink); }
 .slider:focus-visible { outline: 2px solid var(--benefits-ink); outline-offset: 6px; border-radius: 99px; }

@@ -88,6 +88,30 @@
 }
 
 /* Shared marketing-page language */
+.dayova-marketing,
+body:has(.dayova-marketing) {
+  color-scheme: light;
+  --dayova-page: var(--dayova-site-paper);
+  --dayova-surface: var(--dayova-site-surface);
+  --dayova-elevated: var(--dayova-site-surface);
+  --dayova-subtle: var(--dayova-site-raised);
+  --dayova-ink: var(--dayova-site-ink);
+  --dayova-muted: var(--dayova-site-muted);
+  --dayova-line: var(--dayova-site-line);
+  --dayova-brand: var(--dayova-site-primary);
+  --dayova-brand-deep: var(--dayova-fixed-primary-strong);
+  --dayova-brand-soft: var(--dayova-site-raised);
+  --dayova-dark-panel: var(--dayova-site-navy);
+  --dayova-brand-gradient: var(--dayova-site-primary);
+  --dayova-brand-gradient-hover: var(--dayova-fixed-primary-accent);
+  background: var(--dayova-site-paper);
+  color: var(--dayova-site-ink);
+}
+.dayova-marketing .button-primary,
+.dayova-marketing .button-secondary,
+body:has(.dayova-marketing) .analytics-consent .button-primary,
+body:has(.dayova-marketing) .analytics-consent .button-secondary { color: var(--dayova-site-ink); }
+
 .marketing-page-hero {
   padding-block: var(--space-8) var(--space-16);
   color: var(--dayova-ink);

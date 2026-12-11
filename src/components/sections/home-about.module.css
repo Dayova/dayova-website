@@ -2,22 +2,22 @@
   --section-gutter: 40px;
   padding: 120px var(--section-gutter) 0;
   overflow: clip;
-  background: #fcf8e8;
-  color: var(--dayova-fixed-text);
+  background: var(--dayova-site-paper);
+  color: var(--dayova-site-ink);
 }
 
 .container { width: 100%; max-width: 1920px; margin-inline: auto; }
 .intro { margin-bottom: 48px; }
-.eyebrow { display: block; margin-bottom: 12px; color: var(--dayova-fixed-secondary-text); font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+.eyebrow { display: block; margin-bottom: 12px; color: var(--dayova-site-muted); font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
 .heading { margin: 0; font-size: clamp(36px, 4vw, 64px); font-weight: 700; line-height: 1.08; letter-spacing: -.035em; }
-.heading span { color: rgb(26 26 26 / 50%); }
+.heading span { color: var(--dayova-site-heading-muted); }
 .grid { display: grid; grid-template-columns: minmax(0, .386fr) minmax(0, .614fr); gap: 4px; }
 .card { position: relative; min-width: 0; height: 520px; overflow: hidden; border-radius: 8px; }
-.planningCard { background: #f5f0e2; }
-.learningCard { background: var(--dayova-fixed-primary-accent); }
+.planningCard { background: var(--dayova-site-raised); }
+.learningCard { background: var(--dayova-site-accent-soft); }
 .copy { position: absolute; z-index: 1; bottom: 0; left: 0; padding: 40px; }
 .copy h3 { margin: 0; font-size: clamp(24px, 1.7vw, 32px); font-weight: 700; line-height: 1.2; letter-spacing: -.025em; text-wrap: pretty; }
-.copy h3 span { color: rgb(26 26 26 / 50%); }
+.copy h3 span { color: var(--dayova-site-heading-muted); }
 .planningCard .copy { width: 100%; }
 .learningCard .copy { width: 50%; }
 .planningCard .copy h3 { max-width: 360px; }

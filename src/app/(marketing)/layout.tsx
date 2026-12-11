@@ -9,7 +9,7 @@ export default function MarketingLayout({
   return (
     <>
       <Header />
-      <main>{children}</main>
+      <main className="dayova-marketing">{children}</main>
       <Footer />
     </>
   );

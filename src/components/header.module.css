@@ -1,4 +1,11 @@
 .header {
+  --dayova-page: var(--dayova-site-paper);
+  --dayova-elevated: var(--dayova-site-surface);
+  --dayova-subtle: var(--dayova-site-raised);
+  --dayova-ink: var(--dayova-site-ink);
+  --dayova-muted: var(--dayova-site-muted);
+  --dayova-line: var(--dayova-site-line);
+  color: var(--dayova-site-ink);
   position: sticky;
   top: 0;
   z-index: 50;
@@ -30,14 +37,14 @@
   min-height: 72px;
   margin-inline: auto;
   padding: var(--control-gap) var(--control-gap) var(--control-gap) 28px;
-  border: 1px solid var(--color-line);
+  border: 1px solid var(--dayova-site-line);
   border-radius: 0 0 calc(var(--control-radius) + var(--control-gap) + 1px) calc(var(--control-radius) + var(--control-gap) + 1px);
-  background: var(--color-elevated);
+  background: var(--dayova-site-surface);
   box-shadow: 0 6px 20px color-mix(in srgb, var(--dayova-fixed-black) 6%, transparent);
   pointer-events: auto;
 }
 
-.brand { display: inline-flex; align-items: center; gap: 6px; justify-self: start; border-radius: 8px; color: var(--color-ink); }
+.brand { display: inline-flex; align-items: center; gap: 6px; justify-self: start; border-radius: 8px; color: var(--dayova-site-ink); }
 .brandMark { display: block; width: 32px; height: 32px; flex: 0 0 32px; color: var(--dayova-fixed-primary); }
 .brandMark svg { display: block; width: 100%; height: 100%; }
 .brand > svg { display: block; flex: 0 0 auto; overflow: visible; }
@@ -47,7 +54,7 @@
   align-items: center;
   height: 42px;
   padding: 0 14px;
-  color: var(--color-ink);
+  color: var(--dayova-site-ink);
   font-size: 14px;
   font-weight: 500;
   white-space: nowrap;
@@ -67,8 +74,14 @@
   font-size: 13px;
   white-space: nowrap;
   box-shadow: none;
+  background: var(--dayova-site-primary);
+  color: var(--dayova-site-ink);
 }
+.download.download:hover { background: var(--dayova-fixed-primary-accent); }
+.header :global(.button-primary) { background: var(--dayova-site-primary); color: var(--dayova-site-ink); box-shadow: none; }
+.header :global(.button-primary:hover) { background: var(--dayova-fixed-primary-accent); }
 .mobileNavigation { display: none; }
+.mobileNavigation button[aria-expanded="true"], .mobileNavigation button:hover { color: var(--dayova-site-ink); }
 
 @media (max-width: 1023px) {
   .bar { --control-radius: 24px; --control-gap: 12px; display: flex; justify-content: space-between; padding-left: 24px; min-height: 74px; }

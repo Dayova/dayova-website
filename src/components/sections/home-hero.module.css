@@ -11,8 +11,8 @@
   position: absolute;
   z-index: -1;
   inset: 0 0 144px;
-  background: var(--dayova-brand-gradient);
-  border-radius: 0 0 32px 32px;
+  background: var(--dayova-site-paper);
+  border-radius: 0;
 }
 
 .panel {
@@ -25,7 +25,7 @@
   padding-top: 112px;
   margin-inline: auto;
 
-  color: var(--dayova-fixed-text);
+  color: var(--dayova-site-ink);
 }
 
 .copy {
@@ -37,7 +37,7 @@
 
 
 .title {
-  color: var(--dayova-fixed-surface);
+  color: var(--dayova-site-ink);
   margin: 0;
   font-size: clamp(42px, 4.65vw, 76px);
   font-weight: 700;
@@ -46,7 +46,7 @@
 }
 
 .titleLine { display: block; white-space: nowrap; }
-.eyebrow { display: block; margin-bottom: 18px; color: var(--dayova-fixed-surface); font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+.eyebrow { display: block; margin-bottom: 18px; color: var(--dayova-site-ink); font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
 
 .description {
   max-width: 520px;
@@ -54,7 +54,7 @@
   margin: 26px 0 0;
   font-size: var(--type-section-description);
   line-height: 1.65;
-  color: var(--dayova-fixed-surface);
+  color: var(--dayova-site-muted);
 }
 
 .action {
@@ -71,9 +71,9 @@
   padding: 12px 22px;
   gap: 16px;
   border-radius: var(--dayova-radius-button);
-  border: 1px solid var(--dayova-fixed-text);
-  background: var(--dayova-fixed-text);
-  color: var(--dayova-fixed-surface);
+  border: 1px solid transparent;
+  background: var(--dayova-site-primary);
+  color: var(--dayova-site-ink);
   box-shadow: none;
   font-size: 14px;
   transition: transform 180ms var(--dayova-ease);
@@ -85,15 +85,16 @@
   flex-shrink: 0;
   width: 22px;
   height: 22px;
-  color: var(--dayova-fixed-primary);
+  color: var(--dayova-site-ink);
 }
 
 .download.download:hover {
   transform: translateY(-2px);
+  background: var(--dayova-fixed-primary-accent);
 }
 
 .download.download:focus-visible {
-  outline: 3px solid var(--dayova-fixed-surface);
+  outline: 3px solid var(--dayova-site-navy);
   outline-offset: 4px;
 }
 
@@ -161,7 +162,7 @@
 
 @media (max-width: 699px) {
   .hero { padding: 0 0 40px; }
-  .hero::before { bottom: 120px; border-radius: 0 0 26px 26px; }
+  .hero::before { bottom: 120px; border-radius: 0; }
   .panel { grid-template-columns: minmax(0, 1fr); min-height: 0; padding-top: 104px; }
   .copy { --mobile-title-size: clamp(29px, 8.9vw, 56px); padding: 22px 24px 0; text-align: center; }
   .title { font-size: var(--mobile-title-size); line-height: 1.06; }

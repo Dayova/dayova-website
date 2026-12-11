@@ -9,7 +9,7 @@
 .backdrop {
   position: absolute;
   inset: 0;
-  background: var(--color-page);
+  background: var(--dayova-site-paper);
   will-change: opacity;
 }
 
