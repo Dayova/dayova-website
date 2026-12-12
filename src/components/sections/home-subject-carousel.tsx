@@ -80,10 +80,10 @@ export function HomeSubjectCarousel() {
           {[0, 1].map((copy) => (
             <div className={styles.group} key={copy}>
               {subjects.map(({ name, icon }) => {
-                const { gradient, icon: color } = subjectPalette(name);
+                const { gradient } = subjectPalette(name);
                 return (
                   <div className={styles.tile} key={name} data-subject={name}
-                    style={{ "--subject-start": gradient[0], "--subject-end": gradient[1], "--subject-icon": color } as CSSProperties}>
+                    style={{ "--subject-color": gradient[0] } as CSSProperties}>
                     <DayovaIcon icon={icon} size={112} strokeWidth={2.2} />
                   </div>
                 );

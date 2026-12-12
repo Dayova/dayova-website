@@ -135,7 +135,7 @@
   .intro { grid-template-columns: 1fr; gap: 24px; }
   .lead p { max-width: 505px; }
   .card:first-child { --card-width: 600px; }
-  .panel { height: var(--panel-height, clamp(280px, 48svh, 480px)); }
+  .panel { height: var(--panel-height, clamp(280px, 56svh, 520px)); }
   .rail { scroll-snap-type: x mandatory; scroll-padding-inline: var(--section-gutter); }
   .card { scroll-snap-align: start; }
 }
@@ -147,7 +147,7 @@
   .heading { line-height: 1.05; }
   .rail { gap: 16px; }
   .card, .card:first-child, .card:last-child { --card-width: min(84vw, 420px); }
-  .panel { height: var(--panel-height, clamp(260px, 48svh, 400px)); }
+  .panel { height: var(--panel-height, clamp(260px, 56svh, 480px)); }
   .copy h3 { font-size: 22px; }
 }
 

@@ -78,10 +78,10 @@ export function HomeEverydayBenefits() {
       const availableHeight = window.innerHeight - carouselTop - bottomSpace - captionAndControls;
 
       if (desktop.matches) {
-        const panelHeight = Math.max(minimumHeight, Math.min(480, window.innerWidth * (480 / 1420), availableHeight));
+        const panelHeight = Math.max(minimumHeight, Math.min(480, window.innerWidth * (480 / 1420), availableHeight + 96));
         frame.style.setProperty("--panel-height", `${panelHeight}px`);
       } else {
-        const maximumHeight = window.innerWidth < 700 ? 400 : 480;
+        const maximumHeight = window.innerWidth < 700 ? 480 : 520;
         const reservedHeight = carouselTop + bottomSpace + captionAndControls;
         // The small viewport stays stable when a mobile browser hides its address bar.
         frame.style.setProperty("--panel-height", `clamp(${minimumHeight}px, calc(100svh - ${reservedHeight}px), ${maximumHeight}px)`);

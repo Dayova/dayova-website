@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 
 import { StoreDownloadLink } from "@/components/store-download-link";
@@ -33,7 +34,10 @@ export function HomeTimeCta() {
         </div>
 
         <div className={styles.visual} aria-hidden="true">
-          <div className={styles.device} />
+          <div className={styles.device}>
+            <Image src="/images/app-current/mockups/heute-screen-dark.png" alt=""
+              width={1206} height={2622} className={styles.screen} unoptimized />
+          </div>
         </div>
       </div>
     </section>

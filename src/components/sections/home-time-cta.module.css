@@ -77,10 +77,13 @@
   top: 37px;
   left: 61.2%;
   width: clamp(300px, 25.48vw, 402px);
-  height: 787px;
+  aspect-ratio: 1206 / 2622;
+  overflow: hidden;
   border-radius: 68px;
-  background: var(--dayova-fixed-surface);
+  background: #111114;
 }
+
+.screen { display: block; width: 100%; height: auto; }
 
 @media (max-width: 1099px) {
   .section { padding: 72px 32px; }
@@ -97,5 +100,6 @@
   .intro { width: 100%; max-width: 100%; }
   .description { max-width: 403px; }
   .actions { margin-top: 32px; }
-  .visual { display: none; }
+  .visual { position: relative; inset: auto; width: 100%; height: 400px; }
+  .device { top: 0; left: 50%; width: 280px; border-radius: 48px; transform: translateX(-50%); }
 }

@@ -15,11 +15,11 @@
   width: 204px;
   height: 204px;
   flex-shrink: 0;
-  border: 1px solid color-mix(in srgb, var(--subject-icon) 20%, var(--subject-start));
+  border: 1px solid #343438;
   border-radius: 32%;
-  background: linear-gradient(135deg, var(--subject-start), var(--subject-end));
-  color: var(--subject-icon);
-  box-shadow: inset 0 1px 1px rgb(255 255 255 / 40%), 0 2px 4px rgb(23 44 60 / 6%);
+  background: linear-gradient(145deg, #292A2E, #202023);
+  color: var(--subject-color);
+  box-shadow: inset 0 1px 1px rgb(255 255 255 / 8%), 0 2px 4px rgb(23 44 60 / 12%);
 }
 @supports (corner-shape: superellipse(2)) {
   .tile {
