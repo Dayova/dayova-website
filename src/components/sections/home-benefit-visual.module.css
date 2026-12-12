@@ -1,55 +1,6 @@
 .visual { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
-.canvas {
-  position: absolute;
-  top: 0;
-  left: 50%;
-  width: min(100cqw, 420px);
-  aspect-ratio: 420 / 480;
-  container-type: inline-size;
-  transform: translateX(-50%);
-}
-.steps .canvas { width: min(100cqw, 750px); aspect-ratio: 750 / 480; }
-.exam .canvas { width: min(100cqw, 450px); aspect-ratio: 450 / 480; }
-.phone {
-  position: absolute;
-  top: 11.25%;
-  left: 11.667%;
-  width: 76.667%;
-  aspect-ratio: 1206 / 2622;
-  overflow: hidden;
-  border-radius: 10.667cqw;
-  background: #111114;
-  box-shadow: 0 0 1px rgb(23 44 60 / 25%), 0 3cqw 6.667cqw rgb(23 44 60 / 8%);
-}
-.phone img { display: block; width: 100%; height: auto; }
-.workspace {
-  position: absolute;
-  top: 8.333%;
-  left: 5.333%;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 2.667cqw;
-  width: 89.334%;
-  height: 118%;
-  padding: 2.667cqw;
-  overflow: hidden;
-  border-radius: 3.2cqw;
-  background: #111114;
-  box-shadow: 0 0 1px rgb(23 44 60 / 20%), 0 2cqw 5.333cqw rgb(23 44 60 / 10%);
-}
-.pathPane, .taskPane { position: relative; min-width: 0; overflow: hidden; border-radius: 2.133cqw; }
-.pathPane img, .taskPane img { position: absolute; top: 0; left: 0; display: block; width: 100%; height: auto; }
-.pathPane img { transform: translateY(-13.5%); }
-.taskPane img { transform: translateY(-15%); }
-.mobilePath { display: none; }
-.days .canvas, .today .canvas, .exam .canvas {
-  left: 0;
-  width: 100%;
-  height: 100%;
-  aspect-ratio: auto;
-  container-type: normal;
-  transform: none;
-}
+.photo { object-fit: cover; object-position: 55% 55%; }
+.canvas { position: absolute; inset: 0; }
 .mockup {
   position: absolute;
   top: 54px;
@@ -58,9 +9,4 @@
   height: 480px;
 }
 .mockup img { display: block; width: 236px; height: 480px; max-width: none; }
-.today .mockup { top: auto; bottom: 24px; }
-@container benefit-panel (max-width: 499px) {
-  .steps .canvas { width: min(100cqw, 420px); aspect-ratio: 420 / 480; }
-  .workspace { display: none; }
-  .mobilePath { display: block; }
-}
+.visual[data-benefit-visual="today"] .mockup { top: auto; bottom: 24px; }
