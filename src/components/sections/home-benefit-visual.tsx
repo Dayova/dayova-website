@@ -6,8 +6,8 @@ type BenefitVisual = "steps" | "days" | "today" | "exam";
 const labels = {
   steps: "Dayova Lernweg und passende Aufgaben in einer gemeinsamen App Ansicht",
   days: "Dayova verteilt den Lernstoff auf einzelne Lerntage",
-  today: "Dayova Heute Ansicht mit vergrößertem Wissenscheck",
-  exam: "Dayova Lerntage mit hervorgehobenem Prüfungstermin",
+  today: "Dayova Kalender mit geplantem Termin und Hausaufgabe",
+  exam: "Dayova Übersicht mit Hausaufgaben und Lernplänen",
 } as const;
 
 function ScreenImage({ source }: { source: string }) {
@@ -17,6 +17,13 @@ function ScreenImage({ source }: { source: string }) {
 
 function Phone({ source, className = "" }: { source: string; className?: string }) {
   return <div className={`${styles.phone} ${className}`}><ScreenImage source={source} /></div>;
+}
+
+function AppMockup({ source }: { source: string }) {
+  return <div className={styles.mockup} data-app-mockup={source}>
+    <Image src={`/images/app-current/mockups/${source}-light.png`} alt=""
+      width={472} height={960} unoptimized />
+  </div>;
 }
 
 export function HomeBenefitVisual({ variant }: { variant: BenefitVisual }) {
@@ -31,15 +38,9 @@ export function HomeBenefitVisual({ variant }: { variant: BenefitVisual }) {
           </div>
           <Phone source="lernweg" className={styles.mobilePath} />
         </>}
-        {variant === "days" && <Phone source="lerntage" />}
-        {variant === "today" && <>
-          <Phone source="heute" />
-          <div className={`${styles.focus} ${styles.todayFocus}`}><ScreenImage source="heute" /></div>
-        </>}
-        {variant === "exam" && <>
-          <Phone source="lerntage" />
-          <div className={`${styles.focus} ${styles.examFocus}`}><ScreenImage source="lernweg-detail" /></div>
-        </>}
+        {variant === "days" && <AppMockup source="lerntage" />}
+        {variant === "today" && <AppMockup source="heute" />}
+        {variant === "exam" && <AppMockup source="lernplaene" />}
       </div>
     </div>
   );

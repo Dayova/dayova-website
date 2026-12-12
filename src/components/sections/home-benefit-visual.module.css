@@ -22,7 +22,6 @@
   box-shadow: 0 0 1px rgb(23 44 60 / 25%), 0 3cqw 6.667cqw rgb(23 44 60 / 8%);
 }
 .phone img { display: block; width: 100%; height: auto; }
-.exam .phone { left: 14.222%; width: 71.467%; border-radius: 9.956cqw; }
 .workspace {
   position: absolute;
   top: 8.333%;
@@ -43,18 +42,16 @@
 .pathPane img { transform: translateY(-13.5%); }
 .taskPane img { transform: translateY(-15%); }
 .mobilePath { display: none; }
-.focus {
+.mockup {
   position: absolute;
-  overflow: hidden;
-  border-radius: 6.667cqw;
-  background: #202023;
-  box-shadow: 0 0 1px rgb(23 44 60 / 20%), 0 2.857cqw 5.714cqw rgb(23 44 60 / 14%);
+  top: 11.25%;
+  left: 50%;
+  width: 76.667%;
+  transform: translateX(-50%);
 }
-.focus img { position: absolute; top: 0; left: 0; display: block; max-width: none; height: auto; }
-.todayFocus { left: 10.238%; top: 33.75%; width: 79.762%; aspect-ratio: 1062 / 769; }
-.todayFocus img { width: 113.559%; transform: translate(-5.97%, -19.527%); }
-.examFocus { left: 7.111%; top: 49.167%; width: 85.778%; aspect-ratio: 1110 / 488; }
-.examFocus img { width: 108.649%; transform: translate(-3.98%, -14.226%); }
+.mockup img { display: block; width: 100%; height: auto; }
+.today .mockup { top: -48%; width: 79.762%; }
+.exam .mockup { width: 71.467%; }
 @container benefit-panel (max-width: 499px) {
   .steps .canvas { width: min(100cqw, 420px); aspect-ratio: 420 / 480; }
   .workspace { display: none; }
