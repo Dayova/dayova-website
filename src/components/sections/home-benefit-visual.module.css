@@ -42,16 +42,23 @@
 .pathPane img { transform: translateY(-13.5%); }
 .taskPane img { transform: translateY(-15%); }
 .mobilePath { display: none; }
+.days .canvas, .today .canvas, .exam .canvas {
+  left: 0;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  container-type: normal;
+  transform: none;
+}
 .mockup {
   position: absolute;
-  top: 11.25%;
-  left: 50%;
-  width: 76.667%;
-  transform: translateX(-50%);
+  top: 54px;
+  left: calc(50% - 118px);
+  width: 236px;
+  height: 480px;
 }
-.mockup img { display: block; width: 100%; height: auto; }
-.today .mockup { top: -48%; width: 79.762%; }
-.exam .mockup { width: 71.467%; }
+.mockup img { display: block; width: 236px; height: 480px; max-width: none; }
+.today .mockup { top: auto; bottom: 24px; }
 @container benefit-panel (max-width: 499px) {
   .steps .canvas { width: min(100cqw, 420px); aspect-ratio: 420 / 480; }
   .workspace { display: none; }
